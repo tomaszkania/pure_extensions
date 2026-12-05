@@ -1,0 +1,1237 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{a4wide}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{needspace,url,booktabs,tabularx,float}
+\usepackage{tikz-cd}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Extending pure embeddings of modules},pdfauthor={Tomasz Kania}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\prle}{\leqslant_{\mathrm p}}
+\newcommand{\Ek}{(\mathrm E_{\kappa})}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\cf}{cf}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.8em}
+\title{Extending pure embeddings of modules}
+\author[T.~Kania]{Tomasz Kania}
+\address[T.~Kania]{Mathematical Institute\\Czech Academy of Sciences\\\v Zitn\'a 25 \\115 67 Praha 1\\Czech Republic  and  Institute of Mathematics and Computer Science\\ Jagiellonian University\\ {\L}ojasiewicza 6, 30-348 Krak\'{o}w, Poland}
+\email{kania@math.cas.cz, tomasz.marcin.kania@gmail.com}
+\thanks{RVO: 67985840.}
+\subjclass[2020]{Primary 16D70; Secondary 03C48, 20K30, 03E05}
+\keywords{pure embedding, pure-injective module, homogeneous module, algebraically compact group, cardinal arithmetic}
+\date{}
+\begin{document}
+
+\begin{abstract}
+Let \(\kappa\) be an uncountable cardinal number. We ask how large a module
+\(F\) must be for every pure embedding \(A\to F\) to extend to a pure
+embedding \(B\to F\) whenever \(A\) is pure in \(B\) and \(|B|<\kappa\).
+Over a non-zero countable ring, the minimum is \(\kappa\) if every pure
+inclusion of left modules splits, and \(\kappa^{\aleph_0}\) otherwise.
+In particular, an abelian group of size \(\kappa\) with this property exists
+exactly when \(\kappa^{\aleph_0}=\kappa\), answering a question of Kostana.
+
+For rings of size less than \(\kappa\), we determine the minimum over two
+classes of domains. For a Dedekind domain with set of maximal ideals
+\(\mathfrak M\) it is \(\kappa^{\max\{\aleph_0,|\mathfrak M|\}}\), and for
+a valuation domain with value group \(\Gamma\) it is \(\kappa^{|\Gamma|}\),
+in both cases assuming that the domain is not a field. In each class
+uniqueness at the minimum is equivalent to the minimum being \(\kappa\).
+We prove that in the product
+of \(\kappa\) copies of each finite cyclic group of prime-power order and
+each Pr\"ufer group, the subgroup of elements with fewer than \(\kappa\)
+non-zero coordinates has the extension property exactly when \(\kappa\)
+has uncountable cofinality.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Suppose that \(A\) is a pure subgroup of an abelian group \(B\). This
+means that whenever an element of \(A\) is divisible by a positive integer
+\(n\) in \(B\), it is already divisible by \(n\) in \(A\). If a pure copy
+of \(A\) has been chosen in a group \(F\), can we place a pure copy of
+\(B\) in \(F\) that agrees with this choice? When \(A=0\) we are free to
+choose any pure copy of \(B\). For a general subgroup \(A\), the images
+of its elements have already been prescribed.
+
+Kostana constructed a group \(F\) of size \(\kappa\) in which these
+extensions are possible for all abelian groups \(B\) of size less than
+\(\kappa\), assuming that \(\kappa\) is strongly inaccessible. He asked
+whether this assumption could be weakened
+\cite[v1, Theorem~3.3 and Question~3.5, p.~13]{Kostana}. We prove that such a
+group of size \(\kappa\) exists exactly when \(\kappa^{\aleph_0}=\kappa\).
+In fact, the least possible size of \(F\) is \(\kappa^{\aleph_0}\),
+even when \(\kappa\) is singular.
+
+Throughout, \(R\) is a non-zero associative ring with identity and its
+modules are unital. For left \(R\)-modules the definition of purity uses finite systems of linear equations. We write \(A\prle B\)
+if every such system with constants in \(A\) which is soluble in \(B\)
+is already soluble in the submodule \(A\). An embedding is pure if its
+image is pure. A module \(F\) has property \(\Ek\) if, whenever
+\(i\colon A\hookrightarrow B\) and \(f\colon A\to F\) are pure embeddings
+and \(|B|<\kappa\), there is a pure embedding
+\(\widehat f\colon B\to F\) satisfying \(\widehat f\circ i=f\). In the
+diagram the solid arrows are given and the dashed arrow is the extension.
+\[
+\begin{tikzcd}[column sep=3.6em,row sep=1.35em]
+ A \arrow[r,hook,"i"] \arrow[dr,hook,"f"'] &
+ B \arrow[d,dashed,hook,"\widehat f"] \\
+ & F
+\end{tikzcd}
+\]
+
+A ring is \emph{left pure-semisimple} if every pure inclusion of left
+modules splits. Fields are examples. We use the term \emph{countable} to include finite
+rings.
+
+We write \(m_R(\kappa)\) for the least cardinality of a left \(R\)-module
+with \(\Ek\). Our first result gives bounds for every ring \(R\) with \(|R|<\kappa\).
+
+\begin{mainthm}\label{main:rings}
+Let \(\kappa\) be an uncountable cardinal number, let \(R\) be a non-zero
+ring, and suppose that \(\rho=\max\{|R|,\aleph_0\}<\kappa\).
+If \(R\) is left pure-semisimple, then \(m_R(\kappa)=\kappa\). Otherwise
+\[
+             \kappa^{\aleph_0}\leqslant m_R(\kappa)\leqslant\kappa^\rho .
+\]
+Whenever a module of size \(\kappa\) has \(\Ek\), it is unique up to
+isomorphism. Every isomorphism between two of its pure submodules of size
+less than \(\kappa\) extends to an automorphism, and every left module
+of size at most \(\kappa\) embeds purely into it.
+\end{mainthm}
+
+For a countable ring, the bounds in the second case coincide. One way
+to see what accounts for the exponent \(\aleph_0\) is to take a non-zero
+non-unit \(r\) in a domain. The ideals \(r^n R\) decrease strictly with
+\(n\), so each power gives a further divisibility condition. Over a
+larger domain there may also be uncountably many conditions which can
+be prescribed independently.
+
+\begin{mainthm}\label{main:dedekind}
+Let \(S\) be a Dedekind domain which is not a field, let \(\mathfrak M\)
+be its set of maximal ideals, and suppose that \(\kappa>\max\{|S|,\aleph_0\}\).
+Then
+\[
+              m_S(\kappa)=\kappa^{\max\{\aleph_0,|\mathfrak M|\}}.
+\]
+At this size there is a unique isomorphism type precisely when
+\(m_S(\kappa)=\kappa\). If \(\lambda=m_S(\kappa)>\kappa\) and \(\nu\) is
+the number of cardinals in \([\kappa,\lambda]\), at least
+\(\nu^{|\mathfrak M|+1}\) pairwise non-isomorphic modules attain the minimum.
+\end{mainthm}
+
+For instance, if \(k\) is an uncountable field, the ideals \((t-a)\),
+\(a\in k\), give \(m_{k[t]}(\kappa)=\kappa^{|k|}\).
+The ring \(k[[t]]\) has just one maximal ideal, giving the minimum
+\(\kappa^{\aleph_0}\). If we add a second variable, the power series
+ring still has one maximal ideal, but now the principal primes
+\((x-f(y))\), for \(f\in yk[[y]]\), give the larger exponent
+\(|k[[x,y]]|\). These formulas apply when \(\kappa\) exceeds the size
+of the ring.
+
+We now return to Kostana's group. Its factors are the finite cyclic groups of
+prime-power order and the Pr\"ufer groups, known together as the non-zero
+\emph{co-cyclic} groups \cite[Ch.~1, Theorem~3.3, p.~16]{Fuchs}. With \(\kappa\) copies of each isomorphism type
+in the family \((G_i)_{i\in I}\), the group is
+\[
+   P_\kappa=\bigl\{x\in\textstyle\prod_{i\in I}G_i\,:\,
+                      |\supp x|<\kappa\bigr\}.
+\]
+\begin{mainthm}\label{main:groups}
+For every uncountable cardinal \(\kappa\), the group \(P_\kappa\) has size \(\kappa^{<\kappa}\). It has \(\Ek\) if and only if \(\cf(\kappa)>\aleph_0\). Every subset of size less than \(\kappa\) lies in a full product on fewer than \(\kappa\) coordinates if and only if \(\kappa\) is regular. Each such full product is an algebraically compact direct summand.
+
+If \(\lambda=\kappa^{\aleph_0}>\kappa\) and \(\nu\) counts the cardinals
+in \([\kappa,\lambda]\), at least \(\nu^{\aleph_0}\) pairwise non-isomorphic
+abelian groups of size \(\lambda\) have \(\Ek\).
+\end{mainthm}
+
+For every uncountable \(\kappa\), the implications below relate Kostana's
+hypothesis to the existence of an abelian group of size \(\kappa\) with
+\(\Ek\). The first equality says precisely that \(P_\kappa\) itself has
+size \(\kappa\).
+\[
+\begin{tikzcd}[column sep=1.85em]
+ \begin{gathered}\kappa\text{ is strongly}\\ \text{inaccessible}\end{gathered}
+   \arrow[r,Rightarrow] &
+ \kappa^{<\kappa}=\kappa \arrow[r,Rightarrow] &
+ \kappa^{\aleph_0}=\kappa \arrow[r,Leftrightarrow] &
+ \begin{gathered}\text{some abelian group }F\\
+   \text{of size }\kappa\text{ has }\Ek\end{gathered}
+\end{tikzcd}
+\]
+
+Thus at \(\kappa=\aleph_1\) a group of size \(\aleph_1\) with the extension property exists exactly under the Continuum Hypothesis. At an uncountable cardinal of countable cofinality, K\"onig's theorem gives \(\kappa^{\aleph_0}>\kappa\). Formula~\eqref{eq:group} below gives a group of minimum size in both cases.
+
+In a valuation domain the ideals are linearly ordered, so we cannot
+prescribe residues at incomparable prime ideals. We instead test
+divisibility by an element together with annihilation by the same
+element. These tests distinguish every positive value in the value group.
+
+\begin{mainthm}\label{main:valuation}
+Let \(V\) be a valuation domain which is not a field, let \(\Gamma\)
+be its value group, and suppose that \(\kappa>\max\{|V|,\aleph_0\}\).
+Then
+\[
+                         m_V(\kappa)=\kappa^{|\Gamma|}.
+\]
+A module of this size with \(\Ek\) is unique up to isomorphism precisely
+when \(\kappa^{|\Gamma|}=\kappa\).
+\end{mainthm}
+
+Table~\ref{tab:minimum} collects the cardinal bounds and uniqueness
+statements.
+
+\begin{table}[H]
+\caption{Least cardinality \(m\) of a left \(R\)-module satisfying \(\Ek\),
+and uniqueness up to isomorphism at that cardinality. Here
+\(\kappa>\rho=\max\{|R|,\aleph_0\}\).}
+\label{tab:minimum}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}p{.23\linewidth}
+  >{\raggedright\arraybackslash}p{.25\linewidth}@{}}
+\toprule
+Ring \(R\) & Least cardinality \(m\) & Uniqueness at \(m\) \\
+\midrule
+Left pure-semisimple ring &
+  \(\kappa\) & Yes \\
+Countable ring that is not left pure-semisimple &
+  \(\kappa^{\aleph_0}\) & Yes if \(m=\kappa\) \\
+Dedekind domain of dimension one, with set \(\mathfrak M\) of maximal ideals &
+  \(\kappa^{\max\{\aleph_0,|\mathfrak M|\}}\) & Exactly when \(m=\kappa\) \\
+Finitely generated commutative algebra of positive dimension over a field \(k\) &
+  \(\kappa^{\max\{|k|,\aleph_0\}}\) & Yes if \(m=\kappa\) \\
+Valuation domain with non-trivial value group \(\Gamma\) &
+  \(\kappa^{|\Gamma|}\) & Exactly when \(m=\kappa\) \\
+Arbitrary ring that is not left pure-semisimple &
+  \(\kappa^{\aleph_0}\leqslant m\leqslant\kappa^\rho\) & Yes if \(m=\kappa\) \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\linewidth}\small
+For \(R=\Z\) the minimum is \(\kappa^{\aleph_0}\).
+Kostana's particular group \(P_\kappa\) has cardinality
+\(\kappa^{<\kappa}\) and satisfies \(\Ek\) exactly when
+\(\cf(\kappa)>\aleph_0\).
+\end{minipage}
+\end{table}
+
+Universal homogeneous structures were studied by J\'onsson \cite{Jonsson} and, for modules, by Eklof \cite{Eklof}. Eklof and Fisher studied saturated abelian groups \cite{EF}, and Ziegler obtained saturated modules from products of pure-injective modules \cite{Ziegler}. For pure embeddings, Kucera and Mazari-Armida obtained existence theorems for universal modules \cite{KuceraMazari}, and Mazari-Armida related left pure-semisimplicity to stability \cite{Mazari}. Here we fix the size of the extensions to be accommodated and allow the size of the ambient module to vary.
+
+\section{Preliminaries}\label{sec:preliminaries}
+
+We write \(\rho=\max\{|R|,\aleph_0\}\) and assume throughout that \(\kappa>\rho\). We recall two criteria that we shall use in the proofs. A map \(f\colon A\to B\) is a pure embedding if and only if \(1_P\otimes f\) is injective for every finitely presented right module \(P\). This includes \(P=R\), which tests injectivity of \(f\) itself \cite[Proposition~3(b)--(c) and its proof, pp.~702--703]{Warfield}. All tensor products of \(R\)-modules are taken over \(R\).
+
+A left module \(F\) is \emph{pure-injective} if every homomorphism \(A\to F\) extends to \(B\) whenever \(A\prle B\). Equivalently, \(F\) is \emph{algebraically compact} in the following sense. Every system of linear equations with constants in \(F\) whose finite subsystems have solutions in \(F\) has a simultaneous solution there \cite[Theorem~2, pp.~708--709]{Warfield}. We use the following one-variable form. For a finite homogeneous system in variables \(x,y_1,\ldots,y_m\), we write \(H(M)\) for the possible values of \(x\) in its solutions in \(M\). This additive subgroup is called a \emph{finite matrix subgroup}. To form a finite intersection we take the systems together with separate auxiliary variables. A module is pure-injective precisely when every family of cosets of such subgroups with the finite intersection property has non-empty intersection
+\cite[Satz~2.1]{Zimmermann}. For a proof in this form see
+\cite[Theorem~5, (1) and (3)]{HZ}. Prest gives the equivalent formulation
+in terms of one-variable types \cite[Theorem~2.8, p.~28]{Prest}. Homomorphisms preserve solutions, and \(H(L)=L\cap H(M)\) whenever \(L\prle M\).
+
+Every subset \(S\) of a module lies in a pure submodule of size at most \(\max\{|S|,\rho\}\). Starting with its span, we adjoin one solution to each finite system with constants already chosen that is soluble in the ambient module. Countably many repetitions suffice. In particular, every module \(M\) of size \(\kappa\) is a union of a continuous chain of pure submodules \(M_\alpha\) for \(\alpha<\kappa\), with
+\begin{equation}\label{eq:bound}
+             |M_\alpha|\leqslant\max\{\rho,|\alpha|\}.
+\end{equation}
+We enumerate \(M\), include the next element at each successor step and take unions at limits. The bound holds even when \(\kappa\) is singular.
+
+\section{A criterion for extending pure embeddings}\label{sec:criterion}
+
+Taking \(A=0\) in \(\Ek\) shows that \(F\) contains a pure copy of
+each module of size less than \(\kappa\). We prove that \(F\) also
+accommodates modules of size \(\kappa\), and that pure-injectivity
+is precisely the additional property needed to extend a prescribed
+embedding.
+
+\begin{proposition}\label{prop:criterion}
+A left \(R\)-module \(F\) has \(\Ek\) if and only if it is pure-injective and every left \(R\)-module of size at most \(\kappa\) embeds purely into \(F\).
+\end{proposition}
+
+\begin{proof}
+Suppose that \(F\) has \(\Ek\). Taking \(A=0\) gives a pure embedding
+into \(F\) of every module of size less than \(\kappa\). Now let \(M\)
+have size \(\kappa\), and write it as the union of the continuous
+increasing chain \((M_\alpha)_{\alpha<\kappa}\) from \eqref{eq:bound}.
+We start with a pure embedding \(f_0\colon M_0\to F\). At a successor stage, \(M_\alpha\prle M_{\alpha+1}\) since both are
+pure in \(M\). Also \(|M_{\alpha+1}|<\kappa\),
+so \(\Ek\) gives a pure embedding \(f_{\alpha+1}\) extending
+\(f_\alpha\). At a limit stage \(\delta\), we set
+\(f_\delta=\bigcup_{\alpha<\delta}f_\alpha\). This union is injective.
+If a finite system with constants in its image is soluble in \(F\),
+all those constants belong to one \(f_\alpha[M_\alpha]\), where the
+system already has a solution. The same argument at \(\kappa\) gives
+the required pure embedding \(M\to F\).
+
+To prove pure-injectivity, we take a family of cosets of finite matrix
+subgroups of \(F\) with the finite intersection property. Two cosets
+of the same subgroup in this family meet, so they are equal. Thus
+distinct cosets in the family have distinct underlying subgroups.
+There are at most \(\rho\) such subgroups, since a finite system is
+specified by a finite matrix over \(R\) and a distinguished variable.
+We write the distinct cosets as \(a_i+H_i(F)\), \(i\in I\), where
+\(|I|\leqslant\rho\).
+
+We embed \(F\) purely into a pure-injective module \(N\)
+\cite[Corollary~6, p.~709]{Warfield}. Every finite intersection of the
+cosets \(a_i+H_i(N)\) contains a point from the corresponding
+intersection in \(F\). Pure-injectivity of \(N\) therefore gives a
+point \(z\) in all the enlarged cosets. We choose a pure submodule
+\(A\prle F\) of size at most \(\rho\) containing all \(a_i\), then a
+pure submodule \(B\prle N\) of size at most \(\rho\) containing
+\(A\cup\{z\}\). Since \(A\prle N\), we have \(A\prle B\).
+Purity gives \(z-a_i\in B\cap H_i(N)=H_i(B)\) for every \(i\).
+Applying \(\Ek\) to the inclusion \(A\to F\) gives a pure embedding
+\(B\to F\) that fixes all \(a_i\). Its value at \(z\) belongs to
+every original coset. The coset criterion now gives pure-injectivity
+of \(F\).
+
+Conversely, let \(A\prle B\), \(|B|<\kappa\), and let \(f\colon A\to F\) be a pure embedding. Pure-injectivity gives a homomorphism \(g\colon B\to F\) extending \(f\). We write \(q\colon B\to C=B/A\) for the quotient map. By hypothesis, the direct sum \(C^{(\kappa)}\) embeds purely into \(F\), since its size is at most \(\kappa\). We denote the restriction of this embedding to the \(\xi\)-th copy of \(C\) by \(j_\xi\). We shall use one of these copies to make the extension pure.
+
+For each finitely presented right module \(P\), the images of \(P\otimes C\) under the maps \(1_P\otimes j_\xi\) form a direct sum in \(P\otimes F\). At most \(\max\{|B|,\rho\}\) of them meet the image of \(1_P\otimes g\) in a non-zero element. Indeed, distinct summands have no non-zero element in common, and the image of \(1_P\otimes g\) has at most \(\max\{|B|,\rho\}\) elements, since this bounds \(|P\otimes B|\). There are at most \(\rho\) isomorphism types of \(P\), each specified by a finite matrix. Altogether at most \(\max\{|B|,\rho\}\) indices are excluded. This is strictly less than \(\kappa\), so we may choose one index \(\xi\) outside their union.
+
+We write \(i\colon A\to B\) for the inclusion.
+\[
+\begin{tikzcd}[column sep=4em,row sep=2.4em]
+ A \arrow[r,hook,"i"] \arrow[d,hook,"f"'] &
+ B \arrow[r,two heads,"q"] \arrow[d,"{(g,\,j_\xi q)}"] &
+ C=B/A \arrow[d,hook,"j_\xi"] \\
+ F \arrow[r,hook,"{y\mapsto(y,0)}"'] &
+ F\oplus F \arrow[r,two heads,"{(u,v)\mapsto v}"'] &
+ F .
+\end{tikzcd}
+\]
+Both squares commute. Adding the two coordinates of the middle map gives
+\(h=g+j_\xi q\), so \(hi=f\). The choice of \(\xi\) gives
+\[
+ \operatorname{im}(1_P\otimes g)\cap
+ \operatorname{im}(1_P\otimes j_\xi)=\{0\}
+ \qquad\text{in }P\otimes F
+\]
+for every finitely presented right module \(P\).
+
+If \((1_P\otimes h)u=0\), our choice of \(\xi\) makes both terms vanish separately. Since \(1_P\otimes j_\xi\) is injective, \((1_P\otimes q)u=0\). By right exactness, \(u\) comes from some \(v\in P\otimes A\). Now \((1_P\otimes f)v=(1_P\otimes g)u=0\), whence \(v=0\). Thus \(h\) passes every tensor test. The argument uses only that \(C^{(\kappa)}\) embeds purely into \(F\) for each \(C\) of size less than \(\kappa\).
+\end{proof}
+
+In particular, \(|F|\geqslant\kappa\) whenever \(F\) has \(\Ek\),
+since the free module of rank \(\kappa\) embeds into \(F\).
+
+We next prove uniqueness at size \(\kappa\). Let \(F\) and \(G\) have
+size \(\kappa\) and satisfy \(\Ek\). Suppose that \(D_0\prle F\)
+and \(E_0\prle G\) have size \(\theta<\kappa\), and fix an
+isomorphism \(\varphi_0\colon D_0\to E_0\). We enumerate \(F\)
+as \((x_\alpha)_{\alpha<\kappa}\) and \(G\) as
+\((y_\alpha)_{\alpha<\kappa}\). We extend \(\varphi_0\) through
+isomorphisms \(\varphi_\alpha\colon D_\alpha\to E_\alpha\)
+of pure submodules, keeping
+\[
+  |D_\alpha|=|E_\alpha|\leqslant\max\{\theta,\rho,|\alpha|\}.
+\]
+At a successor stage we include \(x_\alpha\) in the domain and
+\(y_\alpha\) in the range. The horizontal maps are pure inclusions.
+\[
+\begin{tikzcd}[column sep=3.7em,row sep=2.6em]
+ D_\alpha \arrow[r,hook] \arrow[d,"\varphi_\alpha"', "\cong"] &
+ D' \arrow[r,hook] \arrow[d,"\widetilde\varphi"', "\cong"] &
+ D_{\alpha+1} \\
+ E_\alpha \arrow[r,hook] &
+ E' \arrow[r,hook] &
+ E_{\alpha+1} \arrow[u,"\psi"', "\cong"] .
+\end{tikzcd}
+\]
+First we take \(D'\) to contain \(x_\alpha\) and extend \(\varphi_\alpha\)
+to \(\widetilde\varphi\colon D'\to G\), with image \(E'\). Then we take
+\(E_{\alpha+1}\) to contain \(y_\alpha\) and extend
+\(\widetilde\varphi^{-1}\) to \(\psi\colon E_{\alpha+1}\to F\), with image
+\(D_{\alpha+1}\). Thus \(\varphi_{\alpha+1}=\psi^{-1}\) extends
+\(\widetilde\varphi\) and hence \(\varphi_\alpha\).
+
+In these two steps we choose the new submodules \(D'\prle F\) and
+\(E_{\alpha+1}\prle G\) by adjoining a single element and using the
+small pure submodule construction of Section~\ref{sec:preliminaries}.
+This preserves the displayed bound at the successor stage. The maps
+extend by \(\Ek\) in \(G\) and \(F\), respectively, since the bound is
+strictly below \(\kappa\). At a limit ordinal \(\delta<\kappa\), we
+take unions of the domains, ranges and maps. These unions are pure
+as above, and their sizes are at most \(\max\{\theta,\rho,|\delta|\}\),
+since this cardinal bounds both the number of preceding stages and
+the size at each stage. The union at \(\kappa\) is an isomorphism
+from \(F\) onto \(G\), since at stage \(\alpha+1\) its domain contains
+\(x_\alpha\) and its range contains \(y_\alpha\). Taking
+\(D_0=E_0=0\) gives uniqueness, and taking \(F=G\) gives
+homogeneity.
+
+\begin{remark}
+The chain-closure hypothesis in the Fra\"iss\'e--J\'onsson construction
+concerns all chains in the chosen class. Modules of size less than
+\(\kappa\) embed jointly in their direct sum, and two pure embeddings
+with a common domain have an amalgam in their pushout. Indeed, the
+pushout is a quotient of the direct sum, and both induced maps are
+pure. More generally, in a \(\theta\)-accessible additive category,
+pushouts of \(\theta\)-pure monomorphisms exist and are again
+\(\theta\)-pure for the regular cardinal \(\theta\) in the definition
+of accessibility \cite[Corollary~13.2 and Example~13.3, p.~284]{Positselski}.
+For ordinary module purity we take \(\theta=\aleph_0\), independently
+of \(\kappa\).
+
+The class of modules of size less than \(\kappa\) is closed under unions
+of continuous pure-increasing chains of length less than \(\kappa\)
+precisely when \(\kappa\) is regular. For regular \(\kappa\), such a
+union has size less than \(\kappa\). For singular \(\kappa\), write
+\(\kappa\) as the union of an increasing continuous chain of
+\(\cf(\kappa)\) sets of smaller cardinality. The corresponding free
+modules form a chain of coordinate summands whose union has rank
+\(\kappa\). The constructions above use chains with the explicit
+stage bound in \eqref{eq:bound}.
+\end{remark}
+
+The same argument extends Kostana's local criterion for abelian groups
+at a strongly inaccessible cardinal \cite[v1, Theorem~3.2, pp.~12--13]{Kostana}
+to left modules at every \(\kappa>\rho\). Suppose that for every subset of \(F\) of size
+less than \(\kappa\) there is a decomposition \(F=D\oplus E\) with \(D\)
+pure-injective and containing that subset, and with \(E\) admitting a pure
+embedding of every module of size less than \(\kappa\). Given \(f\colon A\to F\)
+as above, we choose a decomposition with \(f[A]\subseteq D\).
+Pure-injectivity of \(D\) gives a homomorphism \(g\colon B\to D\)
+extending \(f\), and the hypothesis on \(E\) gives a pure embedding
+\(j\colon B/A\to E\).
+Then \(b\mapsto(g(b),j(b+A))\) is a pure embedding. After tensoring, any
+element in its kernel comes from \(P\otimes A\) by the second coordinate,
+and vanishes by the first.
+
+\section{Cardinal bounds for arbitrary rings}\label{sec:rings}
+
+Let \(R\) be a non-zero ring and \(\kappa>\rho=\max\{|R|,\aleph_0\}\).
+We first construct a module with \(\Ek\), then obtain lower bounds by
+distinguishing elements with finite systems of equations.
+
+\begin{proposition}\label{prop:upper}
+For every non-zero ring \(R\) and every \(\kappa>\rho\), there is a left \(R\)-module of size at most \(\kappa^\rho\) with \(\Ek\).
+\end{proposition}
+
+\begin{proof}
+Let \(D=(\Q\oplus\Q/\Z)^{(\kappa)}\). This divisible abelian group contains an isomorphic copy of every abelian group \(G\) of size at most \(\kappa\). By the Kuratowski--Zorn lemma, \(G\) has a maximal family of non-zero cyclic subgroups whose sum is direct. Their sum meets every non-zero subgroup of \(G\). We embed each cyclic subgroup in a separate copy of \(\Q\oplus\Q/\Z\). Since \(D\) is injective, this embedding extends to a homomorphism on \(G\). Its kernel has zero intersection with the chosen sum, so is zero.
+
+We choose a set \(\mathcal T\) of representatives of the finitely presented right \(R\)-modules and define
+\begin{equation}\label{eq:universal}
+             U=\prod_{P\in\mathcal T}\Hom_{\Z}(P,D),
+       \qquad (r h)(p)=h(pr).
+\end{equation}
+Each factor is a pure-injective left \(R\)-module. Indeed, a homomorphism from \(A\) to this factor is the same as an additive map \(P\otimes A\to D\). If \(A\prle B\), the latter map extends to \(P\otimes B\) by injectivity of \(D\). Products of pure-injective modules are pure-injective, by extending coordinate by coordinate.
+
+Let \(M\) be a left module of size at most \(\kappa\). For each \(P\in\mathcal T\), the abelian group \(P\otimes M\) has size at most \(\kappa\). We may therefore choose an embedding \(s_P\colon P\otimes M\to D\). The maps
+\[
+          m\longmapsto \bigl[p\longmapsto s_P(p\otimes m)\bigr]
+\]
+define a single map \(j\colon M\to U\). To test purity at \(P\), we compose \(1_P\otimes j\) with the map induced by the \(P\)-coordinate projection and then apply the evaluation map \(p\otimes h\mapsto h(p)\). The composite is \(s_P\), hence \(1_P\otimes j\) is injective. This proves that \(j\) is a pure embedding. Proposition~\ref{prop:criterion} gives \(\Ek\). Finally, both \(|\mathcal T|\) and every \(|P|\) are at most \(\rho\), so \(|U|\leqslant(\kappa^\rho)^\rho=\kappa^\rho\).
+\end{proof}
+
+A well-ordered family of finite systems gives a lower bound when each
+system separates one element from all those that follow it.
+
+\begin{lemma}\label{lem:branching}
+Suppose that \(F\) has \(\Ek\), and let \(W\) be a left \(R\)-module.
+Let \(X\) be a well-ordered set with \(|X|\leqslant\kappa\). For each
+\(x\in X\), let \(H_x\) be a finite homogeneous system and let
+\(c_x\in W\). Suppose that
+\[
+ c_x\notin H_x(W)\quad(x\in X),\qquad
+ c_y\in H_x(W)\quad(x<y).
+\]
+Then \(|F|\geqslant\kappa^{|X|}\).
+\end{lemma}
+
+\begin{proof}
+The elements \(c_x\) lie in a pure submodule of \(W\) of size at most
+\(\max\{|X|,\rho\}\leqslant\kappa\). Purity preserves both membership
+and non-membership in each \(H_x\), so we may replace \(W\) by this
+submodule. We put \(J=X\times\kappa\), \(L=W^{(J)}\) and \(P=W^J\).
+By Proposition~\ref{prop:criterion}, \(F\) is pure-injective and there
+is a pure embedding \(e\colon L\to F\), since \(|L|\leqslant\kappa\).
+Also \(L\prle P\). Indeed, for any finite system with constants in
+\(L\), projection onto the union of their supports takes a solution in
+\(P\) to a solution in \(L\). Thus \(e\) extends to a homomorphism
+\(g\colon P\to F\).
+
+For \(\eta\colon X\to\kappa\), let \(p_\eta\in P\) have entry \(c_x\)
+at \((x,\eta(x))\) for each \(x\), and zero elsewhere. Given
+\(\eta\ne\nu\), let \(x\) be the least index where they differ.
+Write \(p_\eta-p_\nu=d+r\), where \(d\in L\) has entries \(c_x\)
+and \(-c_x\) at \((x,\eta(x))\) and \((x,\nu(x))\), respectively,
+and is zero elsewhere. All non-zero entries of \(r\) are of the form
+\(\pm c_y\) with \(y>x\), so they belong to \(H_x(W)\). Choosing solutions
+in each coordinate gives \(r\in H_x(P)\). If \(g(p_\eta)=g(p_\nu)\),
+then \(e(d)=-g(r)\in H_x(F)\). Purity of \(e\) gives \(d\in H_x(L)\).
+Projection onto the \((x,\eta(x))\)-coordinate would therefore give
+\(c_x\in H_x(W)\), a contradiction. Thus \(\eta\mapsto g(p_\eta)\)
+is injective.
+\end{proof}
+
+If \(c_y\in H_x(W)\) for every \(y\ne x\), we may use any well-order
+on \(X\). Now suppose that \((G_\alpha)_{\alpha<\lambda}\) are finite
+homogeneous systems, where \(\lambda\) is infinite and
+\(|\lambda|\leqslant\kappa\). If the subgroups \(G_\alpha(W)\) decrease
+and each successor inclusion is strict, we apply the lemma
+to \(H_\alpha=G_{\alpha+1}\) and
+\(c_\alpha\in G_\alpha(W)\setminus G_{\alpha+1}(W)\) for all
+\(\alpha\) with \(\alpha+1<\lambda\). There are \(|\lambda|\) such
+indices, and \(c_\beta\in G_{\alpha+1}(W)\) whenever \(\alpha<\beta\).
+This gives \(|F|\geqslant\kappa^{|\lambda|}\). For finite \(\lambda\)
+the same bound follows from \(|F|\geqslant\kappa\), since \(F\)
+contains a pure copy of the free module of rank \(\kappa\).
+
+\begin{proposition}\label{prop:branch-lower}
+Let \(R\) be a non-zero ring which is not left pure-semisimple.
+For every \(\kappa>\max\{|R|,\aleph_0\}\), each left \(R\)-module
+with \(\Ek\) has cardinality at least \(\kappa^{\aleph_0}\).
+\end{proposition}
+
+\begin{proof}
+Some left module \(M\) fails to be pure-injective. By the coset
+criterion, there is a family of cosets of finite matrix subgroups of
+\(M\) with the finite intersection property and empty intersection.
+Starting with \(M\), we intersect with one member of the family at a
+time, choosing it so that the intersection becomes strictly smaller.
+Such a choice is always possible, since the current finite intersection
+is non-empty and the intersection of the whole family is empty.
+
+We write \(H_0\) for the empty system and \(H_n\) for the first \(n\)
+homogeneous systems taken together, with separate auxiliary variables.
+The successive intersections are cosets of \(H_n(M)\). Thus
+\(H_n(M)\supsetneqq H_{n+1}(M)\), since two nested cosets of the same
+subgroup coincide. We choose \(a_n\in H_n(M)\setminus H_{n+1}(M)\).
+For \(m>n\) we have \(a_m\in H_{n+1}(M)\). Applying
+Lemma~\ref{lem:branching} to the systems \(H_{n+1}\) and the elements
+\(a_n\) gives \(|F|\geqslant\kappa^{\aleph_0}\) for every \(F\) with
+\(\Ek\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:rings}]
+Assume that \(R\) is left pure-semisimple. Every pure exact
+sequence of left modules splits. Let \(U\) be the direct sum of \(\kappa\)
+copies of each finitely presented left module, up to isomorphism. There
+are at most \(\rho\) isomorphism types, since a finite matrix gives a
+presentation. Thus \(|U|=\kappa\).
+
+For any module \(N\) of size at most \(\kappa\), we form the direct sum with
+one summand \(L\) for each map \(u\colon L\to N\) from a representative
+finitely presented module. The map from this sum to \(N\) given by the
+maps \(u\) is onto, as we may take \(L=R\). It is a pure epimorphism
+because every map from a finitely presented module to \(N\) lifts to the
+sum by inclusion in the corresponding summand \cite[Proposition~3(a)]{Warfield}.
+The epimorphism splits. There are at most \(\kappa\) summands, since a map
+from \(L\) is determined by the images of finitely many generators.
+Hence \(N\) is isomorphic to a direct summand of \(U\). As every left
+module is pure-injective in this case, Proposition~\ref{prop:criterion}
+gives \(\Ek\) for \(U\). This attains the lower bound \(\kappa\).
+
+The other assertion of Theorem~\ref{main:rings} follows from
+Propositions~\ref{prop:branch-lower} and~\ref{prop:upper}.
+The uniqueness and homogeneity assertions follow from
+Section~\ref{sec:criterion}.
+\end{proof}
+
+\begin{corollary}\label{cor:countable}
+Let \(R\) be a non-zero countable ring and \(\kappa\) an uncountable
+cardinal. The least size of a left \(R\)-module with \(\Ek\) is
+\(\kappa\) if \(R\) is left pure-semisimple, and
+\(\kappa^{\aleph_0}\) otherwise.
+\end{corollary}
+
+\begin{proof}
+In the second case \(\rho=\aleph_0\), so the lower and upper bounds in
+Theorem~\ref{main:rings} coincide. The first case is already in the theorem.
+\end{proof}
+
+\section{Bounds over commutative Noetherian rings}\label{sec:noeth}
+
+We begin with a lower bound which applies to any commutative ring.
+
+\begin{corollary}\label{cor:antichain}
+Let \(R\) be commutative and let \(\mathcal Q\) be a set of pairwise
+incomparable finitely generated prime ideals of \(R\). Every \(R\)-module
+with \(\Ek\) has cardinality at least \(\kappa^{|\mathcal Q|}\).
+\end{corollary}
+
+\begin{proof}
+For \(\mathfrak q\in\mathcal Q\) we write
+\(k(\mathfrak q)=\operatorname{Frac}(R/\mathfrak q)\). We take
+\(W=\bigoplus_{\mathfrak q\in\mathcal Q} k(\mathfrak q)\) and denote
+by \(c_{\mathfrak q}\) the element \(1\) in its \(\mathfrak q\)-summand.
+Since each ideal in \(\mathcal Q\) has a finite list of generators,
+\(|\mathcal Q|\leqslant\rho\) and \(|W|\leqslant\rho<\kappa\).
+For the same reason \(H_{\mathfrak q}(N)=\mathfrak q N\) is defined
+by a finite system. We have \(c_{\mathfrak q}\notin H_{\mathfrak q}(W)\),
+since \(\mathfrak q\) annihilates its own summand. For every other
+\(\mathfrak p\in\mathcal Q\) we can choose
+\(s\in\mathfrak p\setminus\mathfrak q\). Multiplication by \(s\)
+is invertible on \(k(\mathfrak q)\), so that
+\(c_{\mathfrak q}\in H_{\mathfrak p}(W)\).
+Any well-order on \(\mathcal Q\) therefore gives the bound by Lemma~\ref{lem:branching}.
+\end{proof}
+
+Let \(R\) be a non-zero commutative Noetherian ring and
+\(\kappa>\max\{|R|,\aleph_0\}\). We write \(t(R)\) for the number of
+isomorphism types of finitely generated \(R\)-modules, and \(a(R)\) for
+the supremum of the cardinalities of antichains in \(\operatorname{Spec}R\).
+
+\begin{proposition}\label{prop:noeth-upper}
+There is an \(R\)-module of cardinality at most \(\kappa^{t(R)}\) with
+\(\Ek\). If \(R\) is not Artinian, then
+\[
+  \kappa^{\max\{\aleph_0,a(R)\}}
+  \leqslant m_R(\kappa)
+  \leqslant \kappa^{t(R)}.
+\]
+When \(\operatorname{Spec}R\) is infinite, \(a(R)=|\operatorname{Spec}R|\)
+and an antichain of this size exists.
+\end{proposition}
+
+\begin{proof}
+We first construct an injective module \(D\) of size \(\kappa\) containing
+an isomorphic copy of every module of size at most \(\kappa\).
+Let \(D_0\) be the direct sum of \(\kappa\) copies of every cyclic module
+\(R/I\). There are at most \(\rho\) ideals, since each has finitely many
+generators. Given \(D_n\) of size \(\kappa\), we extend all maps
+\(u\colon I\to D_n\) from ideals simultaneously. We take one copy of
+\(R\) for each map and form the pushout of
+\(\bigoplus_u I\hookrightarrow\bigoplus_u R\) along the map to \(D_n\)
+given by the \(u\). This embeds \(D_n\) in a module \(D_{n+1}\)
+of size \(\kappa\), since a map from an ideal is determined on its
+finitely many generators. Every map from an ideal into
+\(D=\bigcup_{n<\omega}D_n\) takes values in some \(D_n\), so extends
+to \(R\to D\). Baer's criterion gives injectivity. In a module of size
+at most \(\kappa\), a maximal direct sum of non-zero cyclic submodules
+embeds in \(D_0\) and meets every non-zero submodule. Extending this
+embedding into \(D\) gives an embedding of the whole module.
+
+Let \(\mathcal T\) consist of one module
+of each finitely generated isomorphism type and put
+\[
+                   U=\prod_{P\in\mathcal T}\operatorname{Hom}_R(P,D).
+\]
+Each factor has size at most \(\kappa\), since a homomorphism is
+determined by its values on finitely many generators. Each is
+pure-injective by tensor--Hom adjunction. For \(|M|\leqslant\kappa\),
+we choose embeddings \(P\otimes_R M\to D\) for all \(P\in\mathcal T\).
+Their adjoints give a map \(M\to U\). After tensoring with \(P\),
+projection to the \(P\)-coordinate followed by evaluation recovers the
+chosen embedding, as in Proposition~\ref{prop:upper}. This proves purity,
+since every finitely presented module occurs among the tests.
+Proposition~\ref{prop:criterion} gives \(\Ek\) for \(U\).
+
+To prove the antichain assertion, we first consider a Noetherian domain
+\(A\). Every non-zero prime \(\mathfrak q=(x_1,\ldots,x_m)\) is a sum of
+finitely many height-one primes. Indeed, we may omit zero generators.
+For each \(i\) we choose a prime \(\mathfrak h_i\subseteq\mathfrak q\)
+minimal over \((x_i)\). Krull's principal ideal theorem gives
+\(\operatorname{ht}(\mathfrak h_i)=1\) \cite[Corollary~11.17]{AM}, and
+\(\sum_i\mathfrak h_i=\mathfrak q\) because the sum contains all the
+generators. If \(\operatorname{Spec}A\) is infinite, the set of height-one
+primes thus has cardinality \(|\operatorname{Spec}A|\), and these primes
+form an antichain. A Noetherian ring has finitely many minimal primes.
+If \(\operatorname{Spec}R\) is infinite, we can therefore choose a
+minimal prime \(\mathfrak p\) with
+\(|\operatorname{Spec}(R/\mathfrak p)|=|\operatorname{Spec}R|\).
+The antichain just constructed in the quotient lifts to \(R\).
+For a finite spectrum the supremum is attained as well.
+
+Corollary~\ref{cor:antichain} now gives \(|F|\geqslant\kappa^{a(R)}\).
+If \(R\) is not Artinian, it has positive Krull dimension. Some quotient
+\(R/\mathfrak p\) by a minimal prime is a domain with a non-zero non-unit
+\(\bar r\). For a representative \(r\in R\), the systems
+\(H_n(N)=r^nN\) decrease strictly on \(R/\mathfrak p\).
+Applying Lemma~\ref{lem:branching} to \(H_{n+1}\) and
+\(c_n=\bar r^n\) gives \(|F|\geqslant\kappa^{\aleph_0}\).
+\end{proof}
+
+\begin{corollary}\label{cor:fgalg}
+Let \(k\) be a field and \(R\) a finitely generated commutative
+\(k\)-algebra of positive Krull dimension. If
+\(\kappa>\max\{|k|,\aleph_0\}\), the least size of an \(R\)-module
+with \(\Ek\) is \(\kappa^{\max\{|k|,\aleph_0\}}\).
+\end{corollary}
+
+\begin{proof}
+By Noether normalisation, \(R\) is integral over a polynomial subring
+\(k[y_1,\ldots,y_d]\) with \(d\geqslant1\). Each maximal ideal of
+this subring is the contraction of a maximal ideal of \(R\)
+\cite[Theorem~14.3(1),(3) and Lemma~15.1(1)]{AK}. If \(k\) is infinite, the ideals
+\((y_1-a,y_2,\ldots,y_d)\), for \(a\in k\), give \(|k|\) distinct
+maximal ideals. For finite \(k\), we use the infinitely many monic
+irreducible polynomials in \(k[y_1]\) in place of \(y_1-a\).
+Since \(R\) is Noetherian, the resulting maximal ideals of \(R\) are
+finitely generated. Corollary~\ref{cor:antichain} gives the lower
+bound, and Proposition~\ref{prop:upper} gives the same upper bound
+because \(\rho=\max\{|k|,\aleph_0\}\).
+\end{proof}
+
+There is also an exact formula for the local ring \(R=k[[x,y]]\) over
+any field \(k\). For each \(f\in yk[[y]]\), substitution
+\(x\mapsto f(y)\) gives a surjection onto \(k[[y]]\) with kernel
+\((x-f(y))\). Indeed, the change of variables \(x\mapsto x+f(y)\),
+\(y\mapsto y\), is an automorphism and reduces the assertion to
+evaluation at \(x=0\). These principal prime ideals are pairwise
+incomparable, since substituting \(x=g(y)\) in \(x-f(y)\) gives the
+non-zero series \(g-f\) whenever \(g\ne f\). There are
+\(|k|^{\aleph_0}=|R|\) choices of \(f\). Thus
+Corollary~\ref{cor:antichain} and Proposition~\ref{prop:upper} give
+the minimum \(\kappa^{|R|}\) for every \(\kappa>|R|\), even though \(R\)
+has only one maximal ideal.
+
+\section{Dedekind domains}\label{sec:domains}
+
+\begin{proof}[Cardinal bound in Theorem~\ref{main:dedekind}]
+Let \(S\) be a Dedekind domain which is not a field and let
+\(\mathfrak M\) be its set of maximal ideals. Put
+\(\tau=\max\{\aleph_0,|\mathfrak M|\}\) and suppose that
+\(\kappa>\max\{|S|,\aleph_0\}\). We claim that \(t(S)=\tau\).
+For a finitely generated module, the quotient by its torsion submodule
+is finitely generated and torsion-free, hence projective. The torsion
+submodule therefore splits off and is a finite sum of modules
+\(S/\mathfrak p^n\), with \(\mathfrak p\in\mathfrak M\)
+\cite[Chapter~9, Exercises~5--6]{AM}. By Steinitz's theorem a
+projective module of positive finite rank \(d\) has the form
+\(S^{d-1}\oplus I\), where the isomorphism type of the fractional
+ideal \(I\) is determined by its ideal class
+\cite[Theorem~3.31(a)--(b), p.~51]{Milne}. The class group is a quotient of the free
+abelian group on \(\mathfrak M\), so there are at most \(\tau\) choices
+altogether. The free modules of distinct finite ranks and the modules
+\(S/\mathfrak p\) give the reverse bound on \(t(S)\).
+Now \(S\) is not Artinian and its maximal ideals form an antichain.
+Both bounds in Proposition~\ref{prop:noeth-upper} thus give \(\kappa^\tau\).
+\end{proof}
+
+We describe a module attaining this minimum. Let \(K\) be the fraction
+field of \(S\), and for \(\mathfrak p\in\mathfrak M\) we write
+\(E_{\mathfrak p}=K/S_{\mathfrak p}\), where \(S_{\mathfrak p}\) is
+the localisation at \(\mathfrak p\). We take
+\begin{equation}\label{eq:ded-model}
+\begin{split}
+ D&=K^{(\kappa)}\oplus
+        \bigoplus_{\mathfrak p\in\mathfrak M}E_{\mathfrak p}^{(\kappa)},\\
+ U&=D\oplus\prod_{\mathfrak p\in\mathfrak M}\prod_{n\geqslant1}
+                           (S/\mathfrak p^n)^{(\kappa)} .
+\end{split}
+\end{equation}
+The module \(E_{\mathfrak p}\) is the injective envelope of
+\(S/\mathfrak p\), in the description of injectives due to Matlis
+\cite[Theorems~2.5 and~3.3]{Matlis}. Indeed, it is divisible over the discrete valuation
+ring \(S_{\mathfrak p}\), hence injective there by Baer's criterion.
+It is injective over \(S\) as well, by exactness of localisation and
+the adjunction with restriction of scalars. Its submodule killed by
+\(\mathfrak p^n\) is isomorphic to
+\(S_{\mathfrak p}/\mathfrak p^n S_{\mathfrak p}\cong S/\mathfrak p^n\),
+as is seen by using a generator of the local maximal ideal. Each
+non-zero element generates a submodule meeting the copy of
+\(S/\mathfrak p\). Also \(K\) is injective over \(S\) by localisation to
+the fraction field. Since ideals of \(S\) are finitely generated, Baer's
+criterion shows that sums of injective modules are injective. In
+particular \(D\) is injective.
+
+Every cyclic \(S\)-module embeds in \(D\). For \(S\) itself we use \(K\).
+For a non-zero proper ideal \(I\), the Chinese remainder theorem writes
+\(S/I\) as a finite sum of the quotients \(S/\mathfrak p^n\) just found
+in \(E_{\mathfrak p}\). There are \(\kappa\) copies of each summand
+available in \(D\), so a maximal direct sum of cyclic submodules again
+shows that every module \(M\) of size at most \(\kappa\) embeds in \(D\).
+
+For \(I=\mathfrak p^n\), we write \(D[I]=\{d\in D:Id=0\}\).
+The only coordinates of \(D\) contributing to \(D[I]\) have type
+\(E_{\mathfrak p}\), so \(D[I]\cong(S/I)^{(\kappa)}\).
+This module is pure-injective, since it is \(\operatorname{Hom}_S(S/I,D)\).
+Thus \(U\) is pure-injective. We embed \(M\) in \(D\) and each \(M/IM\)
+in \(D[I]\) by viewing it first as a submodule of \(D\).
+The resulting map \(j\colon M\to U\) is injective. Modulo each \(I\),
+projection to its \(D[I]\)-coordinate recovers the chosen embedding
+of \(M/IM\). Hence \(j\) passes the tensor tests with \(S/I\), and
+projective modules preserve its injectivity under tensoring.
+The decomposition of finitely presented modules above shows that \(j\)
+is pure. Proposition~\ref{prop:criterion} now gives \(\Ek\) for \(U\).
+Its cardinality is at most \(\kappa^\tau\), so it has minimum size.
+
+In particular, for \(S=\Z\) the direct sum of one copy of each
+\(E_{(p)}\) is \(\Q/\Z\), by primary decomposition. Formula~\eqref{eq:ded-model}
+gives a group of minimum size, namely
+\begin{equation}\label{eq:group}
+ D_\kappa\oplus\prod_{p\ \mathrm{prime}}\prod_{n\geqslant1}
+                    (\Z/p^n\Z)^{(\kappa)},\qquad
+ D_\kappa=(\Q\oplus\Q/\Z)^{(\kappa)}.
+\end{equation}
+
+\begin{proposition}\label{prop:ded-unique}
+Suppose that \(\lambda=\kappa^\tau>\kappa\), and let \(\nu\) be the
+number of cardinals in \([\kappa,\lambda]\). There are at least
+\(\nu^{|\mathfrak M|+1}\) pairwise non-isomorphic \(S\)-modules of size
+\(\lambda\) with \(\Ek\).
+\end{proposition}
+
+\begin{proof}
+For each choice of cardinals \(\kappa\leqslant f(i)\leqslant\lambda\),
+\(i\in\{0\}\cup\mathfrak M\), replace the multiplicities in \(D\) by
+these cardinals and retain the other factors of \(U\). The resulting
+module has size \(\lambda\), is pure-injective and contains a direct
+summand isomorphic to \(U\). Thus it has \(\Ek\) by
+Proposition~\ref{prop:criterion}. Its largest divisible submodule is
+\[
+ D_f=K^{(f(0))}\oplus\bigoplus_{\mathfrak p\in\mathfrak M}
+                               E_{\mathfrak p}^{(f(\mathfrak p))},
+\]
+since the image of a divisible submodule in each of the other factors
+is divisible and that factor is annihilated by a non-zero scalar. We can read off
+\(f(0)=\dim_K(K\otimes_S D_f)\) and
+\(f(\mathfrak p)=\dim_{S/\mathfrak p}D_f[\mathfrak p]\).
+The chosen cardinals are therefore isomorphism invariants.
+\end{proof}
+
+This proves the remaining assertion of Theorem~\ref{main:dedekind}.
+If \(\lambda>\kappa\), then \(\nu\geqslant2\) and the minimum admits
+at least two isomorphism types. If \(\lambda=\kappa\), uniqueness holds
+by Section~\ref{sec:criterion}.
+
+\section{The supported product of abelian groups}\label{sec:groups}
+
+We return to the group $P_\kappa$ in Theorem~\ref{main:groups}. For $J\subseteq I$, we regard $\prod_{i\in J}G_i$ as a subgroup of the
+full product by putting zeros off $J$. This \emph{full coordinate product}
+lies in $P_\kappa$ precisely when $|J|<\kappa$. In that case coordinate
+projection makes it a direct summand of $P_\kappa$.
+
+\begin{remark}\label{rem:supported}
+Let \((M_i)_{i\in I}\) be any family of pure-injective left \(R\)-modules.
+If \(\cf(\kappa)>\rho=\max\{|R|,\aleph_0\}\), the submodule
+\[
+ M=\bigl\{x\in\textstyle\prod_{i\in I}M_i:|\supp x|<\kappa\bigr\}
+\]
+is pure-injective. To see this, consider a family of cosets of finite
+matrix subgroups of \(M\) with the finite intersection property.
+As in Proposition~\ref{prop:criterion}, the family has at most \(\rho\)
+distinct members. We choose a representative in each coset. The union
+\(J\) of their supports has size less than \(\kappa\), so the full product
+on \(J\) lies in \(M\). Projection onto \(J\) fixes all the representatives
+and preserves the finite systems. The projected cosets therefore have
+the finite intersection property in \(\prod_{j\in J}M_j\). This product
+is pure-injective, since we can solve the equations in each coordinate.
+A common point, extended by zero off \(J\), belongs to every original
+coset.
+\end{remark}
+
+\begin{proposition}\label{prop:groups-support}
+The group $P_\kappa$ has cardinality $\kappa^{<\kappa}$.
+It satisfies $\Ek$ if and only if $\cf(\kappa)>\aleph_0$.
+Every subset of $P_\kappa$ of cardinality less than $\kappa$ is contained
+in a full coordinate product lying in $P_\kappa$ if and only if $\kappa$
+is regular.
+\end{proposition}
+
+\begin{proof}
+For each infinite $\mu<\kappa$, the number of elements with support
+of size $\mu$ is at most $\kappa^\mu\cdot\aleph_0^\mu=\kappa^\mu$.
+There are at most $\kappa$ elements of finite support. For the reverse inequality, we identify
+the coordinates of type $\Z/2\Z$ with $\mu\times\kappa$. The characteristic
+functions of the graphs of maps $\mu\to\kappa$ give $\kappa^\mu$ distinct
+elements of $P_\kappa$. Taking the supremum over $\mu$ proves the formula.
+
+Suppose that \(\cf(\kappa)>\aleph_0\). Each co-cyclic group is finite
+or divisible, hence algebraically compact, and so is every full product
+of these groups \cite[Ch.~6, Theorem~1.2(b)--(c), pp.~183--184]{Fuchs}.
+Remark~\ref{rem:supported}, applied with \(R=\Z\), gives the algebraic
+compactness of \(P_\kappa\).
+
+Let \(A\) be an abelian group of cardinality less than \(\kappa\), and put
+\(\mu=\max\{|A|,\aleph_0\}\). We show that \(A\) embeds purely into a
+product of at most \(\mu\) co-cyclic groups. For infinite \(A\) this is
+Kostana's bound \cite[v1, Theorem~3.1, pp.~11--12]{Kostana}. The
+following argument, which also covers finite \(A\), goes back to
+\L o\'s \cite[Ch.~5, Lemma~4.6, p.~164]{Fuchs}. For each \(0\ne a\in A\), the Kuratowski--Zorn lemma gives a subgroup maximal among those omitting \(a\). Whenever \(a\notin nA\), we also choose a subgroup maximal among those containing \(nA\) and omitting \(a\). In each quotient the image of \(a\) belongs to every non-zero subgroup. The quotient is therefore co-cyclic, hence finite cyclic of prime-power order or Pr\"ufer \cite[v1, Theorem~1.10 and Lemma~1.11, p.~4]{Kostana}. The first choices separate points and the second detect failure of divisibility by $n$. The resulting diagonal map into a product of at most $\mu$ co-cyclic groups is therefore a pure embedding.
+
+We can choose $\kappa$ pairwise disjoint coordinate blocks in $I$, each
+carrying such a product. Their direct sum lies purely in $P_\kappa$.
+Indeed, the constants in a finite system with entries in this sum occupy
+only finitely many blocks. Projecting a solution onto those blocks gives
+a solution in the sum. The pure embeddings on the individual blocks now
+give a pure copy of $A^{(\kappa)}$ in $P_\kappa$. The sufficiency argument
+in Proposition~\ref{prop:criterion} gives $\Ek$.
+
+If $\cf(\kappa)=\aleph_0$, there are infinite cardinals $\kappa_n<\kappa$
+with supremum $\kappa$. For a fixed prime $p$ we choose, for each $n\geqslant0$,
+a set $J_n$ of $\kappa_n$ coordinates of type $\Z/p^{n+1}\Z$.
+We define $d_n$ to equal $p^n$ on $J_n$ and zero elsewhere, and write
+$a_m=\sum_{n<m}d_n$. The conditions
+\[
+                  x-a_m\in p^m P_\kappa \qquad(m\geqslant1)
+\]
+are finitely solvable. If $M$ is the largest index under consideration,
+$a_M$ is a solution to those conditions. Yet the condition for $m=n+1$
+forces $x$ to equal $p^n$ throughout $J_n$. Such an $x$ would have
+support of size $\kappa$. Thus $P_\kappa$ fails to be algebraically
+compact, and Proposition~\ref{prop:criterion} rules out $\Ek$.
+
+For regular $\kappa$, the union of fewer than $\kappa$ supports of size
+less than $\kappa$ has size less than $\kappa$. For singular $\kappa$,
+we partition the $\Z/2\Z$ coordinates into $\cf(\kappa)$ sets, each of size
+less than $\kappa$. Their characteristic functions belong to $P_\kappa$,
+and any coordinate set supporting all of them has size $\kappa$.
+\end{proof}
+
+At uncountable cofinality, \(P_\kappa\) attains the minimum precisely when
+\(\kappa^{<\kappa}=\kappa^{\aleph_0}\). If
+\(\kappa^{<\kappa}=\kappa\), then \(\kappa\) is regular by K\"onig's
+theorem and \(\kappa^{\aleph_0}=\kappa\). Both \(P_\kappa\) and the group
+in \eqref{eq:group} have size \(\kappa\) and satisfy \(\Ek\), so uniqueness
+gives
+\[
+ P_\kappa\cong
+ (\Q\oplus\Q/\Z)^{(\kappa)}
+ \;\oplus\;\prod_{p\ \mathrm{prime}}\prod_{n\geqslant1}
+                        (\Z/p^n\Z)^{(\kappa)} .
+\]
+At a strongly inaccessible cardinal, Kostana's construction gives
+\(P_\kappa\) \cite[v1, Theorem~3.3, p.~13]{Kostana}. The displayed
+isomorphism thus identifies the divisible and reduced summands of his group.
+
+There are both singular and regular cardinals at which a group of
+size \(\kappa\) with \(\Ek\) exists while \(P_\kappa\) is larger.
+Under the Generalised Continuum Hypothesis, take
+\(\kappa=\aleph_{\omega_1}\). This is a strong limit of cofinality
+\(\aleph_1\). Every countable sequence in \(\kappa\) is bounded,
+so \(\kappa^{\aleph_0}=\kappa\). On the other hand,
+\[
+ \kappa<\kappa^{\aleph_1}\leqslant\kappa^{<\kappa}
+       \leqslant 2^\kappa=\kappa^+ ,
+\]
+where the strict inequality is K\"onig's theorem. Thus \(P_\kappa\) has
+size \(\kappa^+\). For a regular example, Easton's theorem \cite{Easton}
+gives the relative consistency of
+\(2^{\aleph_0}=\aleph_2\) and \(2^{\aleph_1}=\aleph_3\) with ZFC.
+In this case \(\kappa=\aleph_2\) satisfies
+\[
+ \kappa^{\aleph_0}=(2^{\aleph_0})^{\aleph_0}=\aleph_2,
+ \qquad
+ \kappa^{<\kappa}=(2^{\aleph_0})^{\aleph_1}=\aleph_3 .
+\]
+In both examples the unique group of size \(\kappa\) is given by
+\eqref{eq:group}. Thus the cardinal condition \(\kappa^{<\kappa}=\kappa\)
+from the Fra\"iss\'e--J\'onsson construction can be weakened for abelian groups.
+
+\begin{corollary}\label{cor:group-nonuniqueness}
+Suppose \(\lambda=\kappa^{\aleph_0}>\kappa\) and let \(\nu\) be the number
+of cardinals in \([\kappa,\lambda]\). There are at least \(\nu^{\aleph_0}\)
+pairwise non-isomorphic abelian groups of the minimum size \(\lambda\)
+satisfying \(\Ek\).
+\end{corollary}
+
+\begin{proof}
+The maximal ideals of \(\Z\) are indexed by the primes, so
+Proposition~\ref{prop:ded-unique} gives the bound. In particular there are at least \(2^{\aleph_0}\) such groups.
+This completes the proof of Theorem~\ref{main:groups}.
+\end{proof}
+
+Finally, let \(F\) be any abelian group satisfying \(\Ek\). Applying the
+extension property to \(0\prle\Z\) gives a pure copy of \(\Z\) in \(F\).
+To see why no such copy splits, we consider the congruences
+\[
+       x\equiv1\pmod 2,\qquad x\equiv0\pmod{3^n}
+       \quad(n\geqslant1).
+\]
+Every finite subsystem is solved by \(3^N\) for sufficiently large \(N\).
+An integer divisible by every \(3^n\) is zero and fails the first congruence.
+Thus \(\Z\) is not algebraically compact. By Proposition~\ref{prop:criterion},
+\(F\) is algebraically compact, as are all its direct summands.
+
+More generally, over every ring considered here a pure submodule of a
+module with \(\Ek\) splits precisely when it is pure-injective. The forward
+implication follows because direct summands inherit pure-injectivity.
+For the reverse implication, its identity map extends to a retraction.
+Taking \(F=P_\kappa\) at a strongly inaccessible \(\kappa\), the pure
+copy of \(\Z\) gives a counterexample to
+\cite[v1, Corollary~3.4, p.~13]{Kostana}.
+
+\section{Valuation domains}\label{sec:valuation}
+
+Let \(V\) be a valuation domain with fraction field \(K\) and valuation
+\(v\colon K^\times\to\Gamma\), written additively. For non-zero
+\(a,b\in V\), the inequality \(v(a)\leqslant v(b)\) says exactly that
+\(a\) divides \(b\) in \(V\). For \(\Gamma=\mathbb R\), increasing or decreasing well-ordered
+sequences of values give only the lower bound \(\kappa^{\aleph_0}\), since
+each such sequence is countable. Theorem~\ref{main:valuation} gives the
+exact minimum \(\kappa^{2^{\aleph_0}}\) by testing divisibility and
+annihilation together.
+
+\begin{proof}[Cardinal bound in Theorem~\ref{main:valuation}]
+We write \(\mathfrak m\) for the maximal ideal and put \(\tau=|\Gamma|\).
+Since \(V\) is not a field, the set of positive values has cardinality
+\(\tau\geqslant\aleph_0\). For each such value \(s\) we choose
+\(a_s\in V\) with \(v(a_s)=s\). We use the finite system defining
+\[
+ H_s(N)=a_sN+\{x\in N:a_sx=0\}
+       =\{x\in N:(\exists y)\ a_sx=a_s^2y\}.
+\]
+Indeed, \(a_sx=a_s^2y\) holds precisely when \(a_s(x-a_sy)=0\),
+which writes \(x\) as \(a_sy\) plus an element killed by \(a_s\).
+
+To distinguish the condition for \(s\) from all the others, we take
+\[
+ W_s=\mathfrak m/(a_s^2\mathfrak m),
+ \qquad c_s=a_s+a_s^2\mathfrak m\in W_s.
+\]
+On \(W_s\), both \(a_sW_s\) and the subgroup annihilated by \(a_s\)
+equal \(a_s\mathfrak m/(a_s^2\mathfrak m)\). Thus
+\(c_s\notin H_s(W_s)\). If \(t<s\), then \(a_s/a_t\in\mathfrak m\),
+so \(c_s\) is divisible by \(a_t\). If \(t>s\), then
+\(a_t/a_s\in\mathfrak m\), so \(a_tc_s=0\). In both cases
+\(c_s\in H_t(W_s)\). The sum \(W=\bigoplus_{s>0}W_s\) has size at most
+\(|V|<\kappa\). Viewing each \(c_s\) in its own summand, we obtain
+\(|F|\geqslant\kappa^\tau\) from Lemma~\ref{lem:branching}.
+
+For the upper bound we put \(\lambda=\kappa^\tau\). An ideal of \(V\)
+is determined by the values of its non-zero elements. One element of
+each such value suffices to generate it, so there are at most \(2^\tau\)
+ideals, each generated by at most \(\tau\) elements. Consequently
+\[
+           L=\bigoplus_{I\text{ an ideal of }V}(V/I)^{(\kappa)}
+\]
+has size at most \(\lambda\). We can place \(L\) in an injective module of size at most \(\lambda\).
+We use the same construction as in Proposition~\ref{prop:noeth-upper},
+starting with \(L\) and extending all maps from ideals at each successor
+stage. There are at most \(2^\tau\lambda^\tau=\lambda\) such maps
+at a stage of size at most \(\lambda\). We take unions at limits and
+continue for \(\tau^+\) stages. Since each ideal has at most \(\tau\)
+generators, every map from an ideal into the final union has image in
+one stage. Baer's criterion gives injectivity, and \(\tau^+\leqslant\lambda\)
+bounds the size of the union by \(\lambda\). Inside it we take the
+injective envelope \(D\) of \(L\). The module \(D\) contains an
+isomorphic copy of every \(M\) of size at most \(\kappa\). Indeed, as in
+Proposition~\ref{prop:upper}, a maximal independent family of cyclic
+submodules of \(M\) has direct sum meeting every non-zero submodule.
+This sum embeds in \(L\), and injectivity extends its embedding to \(M\)
+with zero kernel.
+
+For \(a\in V\), we write \(D[a]=\{d\in D:ad=0\}\). We claim that
+\[
+                    U=D\times\prod_{s>0}D[a_s]
+\]
+has \(\Ek\). Each \(D[a_s]\) is isomorphic to
+\(\operatorname{Hom}_V(V/a_sV,D)\) and hence is pure-injective. The
+same holds for \(U\). Given \(|M|\leqslant\kappa\), we choose an
+embedding of \(M\) into \(D\) and one of each \(M/a_sM\) into \(D\).
+The latter takes values in \(D[a_s]\). Together they give a map
+\(j\colon M\to U\) which is injective and remains so modulo every
+\(a_s\), by projection onto the corresponding factor. Every finitely
+presented module over \(V\) is a finite direct sum of finitely
+presented cyclic modules \cite[Theorem~1, p.~705]{Warfield},
+\cite[Theorem~1, p.~168]{WarfieldDecomp}, each isomorphic to
+\(V\), to some \(V/a_sV\), or to zero. The tensor test now gives purity
+of \(j\), and Proposition~\ref{prop:criterion} gives \(\Ek\) for \(U\).
+We have \(|U|\leqslant\lambda^\tau=\lambda\).
+\end{proof}
+
+\begin{corollary}\label{cor:valuation-unique}
+With \(\lambda=\kappa^{|\Gamma|}\), there is a unique isomorphism type
+of \(V\)-module of minimum size with \(\Ek\) precisely when
+\(\lambda=\kappa\). If \(\lambda>\kappa\) and \(\nu\) is the number of
+cardinals in \([\kappa,\lambda]\), at least \(\nu\) pairwise non-isomorphic
+\(V\)-modules attain the minimum.
+\end{corollary}
+
+\begin{proof}
+Uniqueness at \(\kappa\) was proved in Section~\ref{sec:criterion}.
+The injective envelope \(D\) above has rank \(\kappa\), since \(L\) has
+that rank and meets every non-zero submodule of \(D\). In fact \(D/L\)
+is torsion, so \(K\otimes_V L\to K\otimes_V D\) is an isomorphism.
+The largest divisible submodule of \(U\) is \(D\), because its projection
+onto each factor killed by \(a_s\) must vanish. For each cardinal
+\(\delta\) in \([\kappa,\lambda]\), we adjoin the
+\(K\)-vector space \(K^{(\delta)}\) to \(U\). Every \(K\)-vector space is
+injective over \(V\) by Baer's criterion, since a map on a non-zero
+ideal is multiplication by a fixed vector after we divide its value at
+any non-zero scalar by that scalar. The resulting module is therefore
+pure-injective, has size \(\lambda\), and satisfies \(\Ek\) by
+Proposition~\ref{prop:criterion}. Its largest divisible submodule has
+rank \(\max\{\kappa,\delta\}=\delta\). The \(\nu\) possible ranks therefore
+give pairwise non-isomorphic modules.
+\end{proof}
+
+A Pr\"ufer domain becomes a valuation domain upon localisation at
+each maximal ideal. For such a domain, how do the value groups of
+these localisations and the set of maximal ideals together determine
+the least size of a module with \(\Ek\)?
+
+\section{Pure-injective envelopes}\label{sec:envelopes}
+
+We write \(\operatorname{PE}(M)\) for the pure-injective envelope of a
+left module \(M\). If \(M\) embeds purely into a pure-injective module
+\(F\), its embedding extends to a split embedding of
+\(\operatorname{PE}(M)\) into \(F\) \cite[Proposition~6, p.~709]{Warfield}.
+Proposition~\ref{prop:criterion} therefore gives
+\begin{equation}\label{eq:envelope-bound}
+ \sup_{|M|\leqslant\kappa}|\operatorname{PE}(M)|
+ \ \leqslant\ m_R(\kappa).
+\end{equation}
+When the right side equals \(\kappa\), the free module of rank \(\kappa\)
+gives equality. The branching arguments above also give equality whenever
+their lower bound is sharp. Indeed, each argument starts with one direct
+sum \(L\) of size \(\kappa\). It constructs distinct elements in every
+pure-injective module containing \(L\) purely, so it applies to
+\(\operatorname{PE}(L)\) itself. We obtain equality for countable rings,
+for left pure-semisimple rings, and for the domains in
+Theorems~\ref{main:dedekind} and~\ref{main:valuation}. For a Dedekind
+domain with finitely many maximal ideals we use the countable chain of
+powers of a non-zero non-unit. The prime antichains in the proof of
+Corollary~\ref{cor:fgalg} and in the example of \(k[[x,y]]\) following
+it likewise give equality for finitely generated commutative algebras
+of positive dimension over a field and for \(k[[x,y]]\) over every field \(k\).
+
+\begin{proposition}\label{prop:envelope-large}
+If \(\kappa\geqslant 2^\rho\), equality holds in
+\eqref{eq:envelope-bound}, and one module of size \(\kappa\) attains the
+supremum.
+\end{proposition}
+
+\begin{proof}
+There are at most \(2^\rho\) isomorphism types of modules of size at most
+\(\rho\), since their operation tables can be coded by subsets of a set
+of size \(\rho\). Let \(M\) be the direct sum of \(\kappa\) copies of
+one representative of each type, and put \(F=\operatorname{PE}(M)\).
+Then \(|M|=\kappa\). We prove that \(F\) has \(\Ek\).
+
+Given \(A\prle B\) with \(|B|<\kappa\), we build a continuous chain
+from \(A\) to \(B\) of pure submodules of \(B\), in which each
+successive quotient has size at most \(\rho\). We enumerate \(B\).
+At a stage \(L\prle B\), we choose in \(B/L\) a pure submodule of
+size at most \(\rho\) containing the coset of the next element, and
+let \(L'\) be its inverse image. To check \(L'\prle B\), we tensor
+with a finitely presented right module \(P\). Any element of
+\(P\otimes L'\) vanishing in \(P\otimes B\) maps to zero in
+\(P\otimes(L'/L)\) by purity in \(B/L\). It therefore comes from
+\(P\otimes L\), where it must be zero since \(L\prle B\).
+At limits we take unions.
+
+Suppose that the given pure embedding of \(A\) into \(F\) has been
+extended to \(L\). For \(C=L'/L\), the chosen summands of \(M\) give
+a pure embedding \(C^{(\kappa)}\to F\). The last part of the proof of
+Proposition~\ref{prop:criterion}, applied to \(L\prle L'\), now extends
+the embedding purely to \(L'\). At limits the embeddings agree and their
+union is pure. Their final union extends the original map to \(B\).
+Thus \(F\) has \(\Ek\), and \eqref{eq:envelope-bound} gives the assertion.
+\end{proof}
+
+\begin{question}
+Does equality hold in \eqref{eq:envelope-bound} for every ring and every
+\(\kappa>\rho\)?
+\end{question}
+
+By Proposition~\ref{prop:envelope-large}, it remains to
+consider \(\rho<\kappa<2^\rho\). In that range \(\kappa^\rho=2^\rho\), so
+Proposition~\ref{prop:upper} also gives equality whenever the envelope
+supremum is \(2^\rho\).
+
+\section{Lean formalisation}\label{sec:lean}
+
+We formalised Theorems~\ref{main:rings}--\ref{main:valuation} in
+Lean~4.24.0 with mathlib. The accompanying project \href{https://github.com/tomaszkania/pure_extensions}{\texttt{tomaszkania/pure\_extensions}}
+contains the proofs and an executable audit, which fails if any of its
+declarations depends on an axiom beyond the three standard ones.
+In the formalisation, a pure embedding is an injective linear map
+which reflects solubility of finite systems. A claimed minimum includes
+both a module attaining it and a lower bound for every module with
+\(\Ek\). The multiplicity bounds in Theorems~\ref{main:dedekind}
+and~\ref{main:groups} give families whose distinct members are proved
+non-isomorphic.
+
+Theorems~\ref{main:rings}, \ref{main:dedekind} and \ref{main:valuation}
+are formalised in any fixed Lean universe, with the ring and the
+underlying modules in that universe. The proof of Theorem~\ref{main:groups}
+uses Lean's base universe and applies to every uncountable cardinal in
+it, including singular cardinals. The proofs use propositional
+extensionality, classical choice and quotient soundness, the three
+standard Lean axioms reported for these results.
+
+The project also proves the extension criterion
+(Proposition~\ref{prop:criterion}), the well-ordered lower bound
+(Lemma~\ref{lem:branching}), Corollary~\ref{cor:countable}, the
+prime-antichain bound (Corollary~\ref{cor:antichain}) and
+Remark~\ref{rem:supported}. It also derives from
+Theorem~\ref{main:dedekind} the answer to Kostana's question: for
+uncountable \(\kappa\), an abelian group of size \(\kappa\) with
+\(\Ek\) exists if and only if \(\kappa^{\aleph_0}=\kappa\).
+The general Noetherian bounds in Proposition~\ref{prop:noeth-upper},
+Corollary~\ref{cor:fgalg} and the \(k[[x,y]]\) example have proofs
+only in the paper. The same applies to the lower bound on the number of
+isomorphism types in Corollary~\ref{cor:valuation-unique}, the local criterion at the end of
+Section~\ref{sec:criterion}, the identification of \(P_\kappa\) with
+the group in \eqref{eq:group}, the cardinal-arithmetic examples, the
+non-splitting pure copy of \(\Z\) and its consequence for Kostana's
+Corollary~3.4, and the results on pure-injective envelopes in
+Section~\ref{sec:envelopes}.
+
+\section*{Declaration of generative AI use}
+During the preparation of this manuscript, the author used Astra (OpenAI)
+to extend his result for countable integral domains to uncountable
+Dedekind domains (Theorem~\ref{main:dedekind}), to develop the valuation-domain
+argument, and to generate the \LaTeX{} code for the diagrams. The author
+used Astra and Claude~5.5 (Anthropic) to implement and inspect the Lean
+code. The author subsequently checked the code manually and takes
+responsibility for the mathematical results, the formalisation and the final text.
+
+\section*{Acknowledgements}
+{\raggedright The author gratefully acknowledges support received from NCN Sonata-Bis 13
+(2023/50/E/ST1/00067).\par}
+
+The author is grateful to Ziemowit Kostana, whose Question~3.5 in \cite{Kostana} prompted this paper.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AK}
+A. Altman and S. Kleiman, \emph{A Term of Commutative Algebra}, 2nd ed., Worldwide Center of Mathematics, 2013. \url{https://hdl.handle.net/1721.1/116075}.
+\bibitem{AM}
+M.~F. Atiyah and I.~G. Macdonald, \emph{Introduction to Commutative Algebra}, Addison--Wesley, 1969. \url{https://doi.org/10.1201/9780429493638}.
+\bibitem{Easton}
+W.~B. Easton, Powers of regular cardinals, Ann. Math. Logic \textbf{1} (1970), 139--178. \url{https://doi.org/10.1016/0003-4843(70)90012-4}.
+\bibitem{Eklof}
+P.~C. Eklof, Homogeneous universal modules, Math. Scand. \textbf{29} (1971), 187--196. \url{https://doi.org/10.7146/math.scand.a-11044}.
+\bibitem{EF}
+P.~C. Eklof and E.~R. Fisher, The elementary theory of abelian groups, Ann. Math. Logic \textbf{4} (1972), 115--171. \url{https://doi.org/10.1016/0003-4843(72)90013-7}.
+\bibitem{Fuchs}
+L. Fuchs, \emph{Abelian Groups}, Springer, Cham, 2015. \url{https://doi.org/10.1007/978-3-319-19422-6}.
+\bibitem{HZ}
+B. Huisgen-Zimmermann, Purity, algebraic compactness, direct sum decompositions, and representation type, in \emph{Infinite Length Modules}, Trends Math., Birkh\"auser, Basel, 2000, 331--367. \url{https://doi.org/10.1007/978-3-0348-8426-6_18}.
+\bibitem{Jonsson}
+B. J\'onsson, Homogeneous universal relational systems, Math. Scand. \textbf{8} (1960), 137--142. \url{https://doi.org/10.7146/math.scand.a-10601}.
+\bibitem{Kostana}
+Z. Kostana, Pure-homogeneous Abelian groups, arXiv:2607.11525v1 (2026). \url{https://doi.org/10.48550/arXiv.2607.11525}.
+\bibitem{KuceraMazari}
+T.~G. Kucera and M. Mazari-Armida, On universal modules with pure embeddings, Math. Log. Q. \textbf{66} (2020), 395--408. \url{https://doi.org/10.1002/malq.201900058}.
+\bibitem{Matlis}
+E. Matlis, Injective modules over Noetherian rings, Pacific J. Math. \textbf{8} (1958), 511--528. \url{https://doi.org/10.2140/pjm.1958.8.511}.
+\bibitem{Mazari}
+M. Mazari-Armida, Superstability, noetherian rings and pure-semisimple rings, Ann. Pure Appl. Logic \textbf{172} (2021), 102917. \url{https://doi.org/10.1016/j.apal.2020.102917}.
+\bibitem{Milne}
+J.~S. Milne, \emph{Algebraic Number Theory}, version 3.01, 2008. \url{https://www.jmilne.org/math/CourseNotes/ANT301.pdf}.
+\bibitem{Positselski}
+L. Positselski, On pure monomorphisms and pure epimorphisms in accessible categories, Theory Appl. Categ. \textbf{45} (2026), no.~7, 246--288. \url{https://tac.mta.ca/tac/volumes/45/7/45-07abs.html}. Preprint at \url{https://doi.org/10.48550/arXiv.2506.13374}.
+\bibitem{Prest}
+M. Prest, \emph{Model Theory and Modules}, London Math. Soc. Lecture Note Ser.~130, Cambridge University Press, Cambridge, 1988. \url{https://doi.org/10.1017/CBO9780511600562}.
+\bibitem{Warfield}
+R.~B. Warfield, Jr., Purity and algebraic compactness for modules, Pacific J. Math. \textbf{28} (1969), 699--719. \url{https://doi.org/10.2140/pjm.1969.28.699}.
+\bibitem{WarfieldDecomp}
+R.~B. Warfield, Jr., Decomposability of finitely presented modules, Proc. Amer. Math. Soc. \textbf{25} (1970), 167--172. \url{https://doi.org/10.1090/S0002-9939-1970-0254030-4}.
+\bibitem{Ziegler}
+M. Ziegler, Model theory of modules, Ann. Pure Appl. Logic \textbf{26} (1984), 149--213. \url{https://doi.org/10.1016/0168-0072(84)90014-9}.
+\bibitem{Zimmermann}
+W. Zimmermann, Rein-injektive direkte Summen von Moduln, Comm. Algebra \textbf{5} (1977), 1083--1117. \url{https://doi.org/10.1080/00927877708822211}.
+\end{thebibliography}
+\end{document}
