@@ -6,8 +6,8 @@ of a subgroup defined by a finite homogeneous matrix. -/
 namespace PureEmbeddings.MatrixDCC
 
 open scoped BigOperators
-universe u
-variable {R M E V : Type u} [Ring R] [AddCommGroup M] [Module R M]
+universe u v
+variable {R : Type v} {M E V : Type u} [Ring R] [AddCommGroup M] [Module R M]
 
 /-- The values of the chosen variable among solutions of a finite set of rows. -/
 def fiber (s : Germs.System R M E V) (t : Finset E) (v : V) : Set M :=

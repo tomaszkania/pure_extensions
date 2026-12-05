@@ -5,12 +5,14 @@ import Mathlib.Algebra.Category.Grp.Injective
 import Mathlib.Data.Nat.Factorization.Induction
 
 /-! Algebraic compactness for the factors of the supported product. -/
+universe u w
+
 namespace PureEmbeddings.Groups
 open Set Filter
 
 /-- A finite group solves arbitrary row-finite, finitely soluble systems.
 An ultrafilter chooses a common value for each variable among the finite solutions. -/
-theorem finite_group_solves {G E V : Type} [AddCommGroup G] [Finite G]
+theorem finite_group_solves {G : Type w} {E V : Type u} [AddCommGroup G] [Finite G]
     (s : Germs.System ℤ G E V) (hs : s.FinitelySoluble) :
     ∃ x, ∀ e, s.Holds x e := by
   classical
@@ -89,15 +91,57 @@ theorem primary_pureInjective (p : ℕ) [Fact p.Prime] :
   refine ⟨g, ?_⟩
   exact DFunLike.ext _ _ hg
 
-/-- The cyclic groups of prime-power order and the Prüfer groups all solve
+/-- A lift of a divisible group to a higher universe is divisible. -/
+noncomputable def uliftDivisible (D : Type) [AddCommGroup D] [DivisibleBy D ℤ] :
+    DivisibleBy (ULift.{u} D) ℤ where
+  div x n := ULift.up (DivisibleBy.div x.down n)
+  div_zero x := ULift.ext _ _ (DivisibleBy.div_zero x.down)
+  div_cancel {n} x hn := ULift.ext _ _ (by
+    simpa using DivisibleBy.div_cancel x.down hn)
+
+/-- The lifted Prüfer group is injective, hence pure-injective, in every universe. -/
+theorem lifted_primary_pureInjective (p : ℕ) [Fact p.Prime] :
+    IsPureInjective (ModuleCat.of ℤ (ULift.{u} (AddCommGroup.primaryComponent RatModInt p))) := by
+  let D := ULift.{u} (AddCommGroup.primaryComponent RatModInt p)
+  letI : DivisibleBy (AddCommGroup.primaryComponent RatModInt p) ℤ := primaryDivisible p
+  letI : DivisibleBy D ℤ := uliftDivisible _
+  letI : Module.Injective ℤ D := (Module.Baer.of_divisible D).injective
+  intro A B i f hi
+  letI : Module ℤ A := A.isModule
+  letI : Module ℤ B := B.isModule
+  obtain ⟨g,hg⟩ := @Module.Injective.out ℤ _ D _ _ _ A B A.isAddCommGroup B.isAddCommGroup A.isModule B.isModule i hi.1 f
+  exact ⟨g, DFunLike.ext _ _ hg⟩
+
+/-- A group whose lift to the universe of the equations is pure-injective solves
 arbitrary finitely soluble integer systems. -/
-theorem factor_solves (t : FactorIndex) {E V : Type}
+theorem solves_of_lift_pureInjective {G : Type} [AddCommGroup G] {E V : Type u}
+    (hG : IsPureInjective (ModuleCat.of ℤ (ULift.{u} G)))
+    (s : Germs.System ℤ G E V) (hs : s.FinitelySoluble) : ∃ x, ∀ e, s.Holds x e := by
+  let e : ULift.{u} G ≃+ G := AddEquiv.ulift
+  have hol (y : V → ULift.{u} G) (i : E) :
+      (∑ j, s.coeff i j • y (s.var i j)) = ULift.up (s.rhs i) ↔ s.Holds (e ∘ y) i := by
+    rw [Germs.System.Holds, ← e.injective.eq_iff, map_sum]
+    simp only [map_zsmul, Function.comp_apply]
+    rfl
+  let t : Germs.System ℤ (ULift.{u} G) E V := { s with rhs := fun i => ULift.up (s.rhs i) }
+  have ht : t.FinitelySoluble := by
+    intro a
+    obtain ⟨x,hx⟩ := hs a
+    refine ⟨fun v => ULift.up (x v), fun i hi => ?_⟩
+    have := (hol (fun v => ULift.up (x v)) i).2 (hx i hi)
+    exact this
+  obtain ⟨y,hy⟩ := Germs.algebraically_compact hG t ht
+  exact ⟨e ∘ y, fun i => (hol y i).1 (hy i)⟩
+
+/-- The cyclic groups of prime-power order and the Prüfer groups all solve
+arbitrary finitely soluble integer systems, indexed in any universe. -/
+theorem factor_solves (t : FactorIndex) {E V : Type u}
     (s : Germs.System ℤ (factor t) E V) (hs : s.FinitelySoluble) :
     ∃ x, ∀ e, s.Holds x e := by
   obtain ⟨⟨p,hp⟩,t⟩ := t
   letI : Fact p.Prime := ⟨hp⟩
   cases t with
-  | none => exact Germs.algebraically_compact (primary_pureInjective p) s hs
+  | none => exact solves_of_lift_pureInjective (lifted_primary_pureInjective p) s hs
   | some n =>
     haveI : NeZero (p^(n+1)) := ⟨pow_ne_zero _ hp.ne_zero⟩
     letI : Finite (factor (⟨p,hp⟩, some n)) := inferInstanceAs (Finite (ZMod (p^(n+1))))

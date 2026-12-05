@@ -6,8 +6,8 @@ import Mathlib.Order.Zorn
 namespace PureEmbeddings.MatrixDCC
 open Function Finset Set
 open scoped BigOperators
-universe u
-variable {R : Type u} [Ring R]
+universe u v
+variable {R : Type v} [Ring R]
 
 structure Code (R : Type u) where
   rows : Nat

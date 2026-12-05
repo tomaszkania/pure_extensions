@@ -72,7 +72,7 @@ theorem supported_pureInjective (κ : Cardinal.{u}) (hk : ℵ₀ ≤ κ)
   apply MatrixDCC.solve_of_cosets _ s hs
   intro J codes c fip
   apply MatrixDCC.cosets_of_code_solver _ codes c fip
-  intro K t ht
+  intro K code hcode t ht
   apply solve_on_support C hk hp _ t ht
   let μ := max ℵ₀ (#R)
   have hω : ℵ₀ ≤ μ := le_max_left _ _
@@ -84,9 +84,9 @@ theorem supported_pureInjective (κ : Cardinal.{u}) (hk : ℵ₀ ≤ κ)
   have hCode : #(MatrixDCC.Code R) ≤ μ := (mk_le_of_injective
     (show Function.LeftInverse unpack pack from fun _ => rfl).injective).trans
       (EquationCriterion.systemCardinal_le μ hω hR hR)
-  have hK : #K ≤ μ := (mk_subtype_le _).trans hCode
-  have hrow : #((k : K) × Fin k.val.rows) ≤ μ := by
-    let pair (a : (k : K) × Fin k.val.rows) : K × ℕ := (a.1,a.2.val)
+  have hK : #K ≤ μ := (mk_le_of_injective hcode).trans hCode
+  have hrow : #((k : K) × Fin (code k).rows) ≤ μ := by
+    let pair (a : (k : K) × Fin (code k).rows) : K × ℕ := (a.1,a.2.val)
     have inj : Function.Injective pair := by
       rintro ⟨k,r⟩ ⟨k',r'⟩ h
       have e : k = k' := congrArg Prod.fst h

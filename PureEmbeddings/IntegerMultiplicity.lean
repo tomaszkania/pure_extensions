@@ -90,12 +90,12 @@ private theorem many_down {κ μ θ : Cardinal.{u}} (h : ManyAtMinimum (R := Z) 
   exact ⟨fun e => (sep i j hij).false (LinearEquiv.ofBijective
     (upMap (A := F i) (B := F j) e.toLinearMap.toAddMonoidHom) e.bijective)⟩
 
-private theorem notField : ¬ IsField Z := by
+theorem not_isField_Z : ¬ IsField Z := by
   intro h
   have h' : IsField ℤ := MulEquiv.isField h (ULift.ringEquiv : Z ≃+* ℤ).symm.toMulEquiv
   exact Int.not_even_one ((h'.mul_inv_cancel two_ne_zero).imp fun a => by rw [← two_mul]; exact Eq.symm)
 
-private theorem primes : Cardinal.mk {p : Ideal Z // p.IsMaximal} = (ℵ₀ : Cardinal.{u}) := by
+theorem card_maximal_ideals_Z : Cardinal.mk {p : Ideal Z // p.IsMaximal} = (ℵ₀ : Cardinal.{u}) := by
   have upper : Cardinal.mk {p : Ideal Z // p.IsMaximal} ≤ (ℵ₀ : Cardinal.{u}) :=
     (Cardinal.mk_le_of_injective Subtype.val_injective).trans
       (Ordinary.ideals_size_noetherian Z ℵ₀ le_rfl (Cardinal.mk_le_aleph0_iff.mpr inferInstance))
@@ -121,8 +121,8 @@ theorem many_of_B (κ : Cardinal.{u}) (hk : ℵ₀ < κ) (hkl : κ < κ ^ ℵ₀
     ∃ T : Type u, Nonempty (T ≃ Set.Icc κ (κ ^ ℵ₀)) ∧
       ManyAtMinimum (R := ℤ) κ (κ ^ ℵ₀) (Cardinal.mk T ^ ℵ₀) := by
   have hsi : Cardinal.mk Z ≤ (ℵ₀ : Cardinal.{u}) := Cardinal.mk_le_aleph0_iff.mpr inferInstance
-  have h := (hb notField (max_lt (hsi.trans_lt hk) hk)).2.2
-  simp only [primes,max_self,Cardinal.add_one_eq le_rfl] at h
+  have h := (hb not_isField_Z (max_lt (hsi.trans_lt hk) hk)).2.2
+  simp only [card_maximal_ideals_Z,max_self,Cardinal.add_one_eq le_rfl] at h
   obtain ⟨T,e,more⟩ := h hkl
   exact ⟨T,e,many_down more⟩
 

@@ -17,7 +17,7 @@ A Lean 4 formalisation of the main results in Tomasz Kania's paper *Extending pu
 
 `IsPureMap` requires injectivity and reflection of solutions of finite linear systems. `HasExtension κ F` says that a pure embedding into F extends along a pure inclusion A → B whenever |B| < κ. `HasMinimum κ μ` includes a module attaining μ and a lower bound applying to every module with the extension property. The count of isomorphism types is witnessed by an indexed family of modules together with a proof that distinct indices give non-isomorphic modules.
 
-Theorems A, B and D are polymorphic in the Lean universe containing the ring, modules and cardinals. Theorem C and the answer to Kostana's question use `Cardinal.{0}`, the cardinals of types in Lean's usual base universe. Within that universe κ is arbitrary, subject only to uncountability, and may be singular.
+All results are polymorphic in the Lean universe containing the modules and the cardinal κ, which is arbitrary subject only to uncountability and may be singular. In Theorems A, B and D the ring lives in the same universe. In Theorem C and the answer to Kostana's question the ring ℤ stays in the base universe; the general purity results they use allow the ring and the modules to lie in different universes, and [IntegerTransfer](PureEmbeddings/IntegerTransfer.lean) transfers the remaining cardinal arguments through `ULift ℤ`.
 
 ### Further formalised results
 

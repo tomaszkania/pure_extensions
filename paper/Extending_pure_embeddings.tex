@@ -1155,9 +1155,10 @@ non-isomorphic.
 
 Theorems~\ref{main:rings}, \ref{main:dedekind} and \ref{main:valuation}
 are formalised in any fixed Lean universe, with the ring and the
-underlying modules in that universe. The proof of Theorem~\ref{main:groups}
-uses Lean's base universe and applies to every uncountable cardinal in
-it, including singular cardinals. The proofs use propositional
+underlying modules in that universe. Theorem~\ref{main:groups} is
+formalised for groups and cardinals in any Lean universe, with \(\Z\) in
+the base universe. In every case \(\kappa\) is an arbitrary uncountable
+cardinal, including singular cardinals. The proofs use propositional
 extensionality, classical choice and quotient soundness, the three
 standard Lean axioms reported for these results.
 

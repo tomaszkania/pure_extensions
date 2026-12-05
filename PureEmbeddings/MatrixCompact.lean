@@ -11,11 +11,11 @@ then supplies a strictly descending sequence of finite intersections.
 namespace PureEmbeddings.MatrixDCC
 open Set Function Cardinal
 open scoped BigOperators
-universe u
-variable {R M E V : Type u} [Ring R] [AddCommGroup M] [Module R M]
+universe u v
+variable {R : Type v} {M E V : Type u} [Ring R] [AddCommGroup M] [Module R M]
 
 /-- The one-variable matrix coset intersection property. -/
-def MeetsCosets (R M : Type u) [Ring R] [AddCommGroup M] [Module R M] : Prop :=
+def MeetsCosets (R : Type v) (M : Type u) [Ring R] [AddCommGroup M] [Module R M] : Prop :=
   ∀ {J : Type u} (codes : J → Code R) (c : J → M),
     (∀ t : Finset J, ∃ x, ∀ j ∈ t, x - c j ∈ group (codes j) M) →
       ∃ x, ∀ j, x - c j ∈ group (codes j) M
@@ -163,7 +163,7 @@ theorem strict_chain_of_cosets {J : Type u} (code : J → Code R) (c : J → M)
 
 /-- Failure of left pure-semisimplicity forces a strictly descending chain
 of homogeneous finite matrix subgroups in some module. -/
-theorem exists_strict_chain (hn : ¬ LeftPureSemisimple.{u} R) :
+theorem exists_strict_chain [Small.{u} R] (hn : ¬ LeftPureSemisimple.{u} R) :
     ∃ (M : ModuleCat.{u} R) (codes : Nat → Code R), ∀ n,
       groupList ((List.range (n+1)).map codes) M < groupList ((List.range n).map codes) M := by
   classical

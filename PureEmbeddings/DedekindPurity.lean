@@ -8,9 +8,9 @@ ideals are valuation rings. Denominators are retained in the finite row
 elimination and then removed using the ideal of all possible multipliers. -/
 noncomputable section
 namespace PureEmbeddings.DedekindPurity
-universe u
+universe u v
 open scoped BigOperators Pointwise
-variable {R : Type u} [CommRing R]
+variable {R : Type v} [CommRing R]
 variable {A B : Type u} [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
 
 private def row {M : Type u} [AddCommGroup M] [Module R M] {n : ℕ}
