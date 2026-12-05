@@ -2,12 +2,13 @@ import PureEmbeddings.Germs
 import Mathlib.Algebra.Module.BigOperators
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.Fin.VecNotation
+import Mathlib.Logic.Small.Defs
 
 /-! A module is pure-injective if and only if all its finitely soluble row-finite
 systems have a solution. The converse records the linear equations of an extension map. -/
 namespace PureEmbeddings
-universe u
-variable {R : Type u} [Ring R]
+universe u v
+variable {R : Type v} [Ring R]
 
 private theorem reflect_finite {A B : ModuleCat.{u} R} (i : A →ₗ[R] B) (hi : IsPureMap i)
     {K T : Type u} [Fintype K] [Fintype T] (r : K → T → R) (c : K → A)
@@ -56,27 +57,29 @@ theorem IsPureMap.reflect_rows {A B : ModuleCat.{u} R} (i : A →ₗ[R] B) (hi :
   have he := (collect (M := A) e y).symm.trans (hy e)
   simpa only [Germs.System.Holds, v, dif_pos (inside e _), col, e] using he
 
-/-- Any target solving all finitely soluble systems extends maps along pure embeddings. -/
-theorem pureInjective_of_solver {F : ModuleCat.{u} R}
+/-- Any target solving all finitely soluble systems extends maps along pure embeddings.
+The ring is only required to be `u`-small, so that the equations recording scalar
+multiplication are indexed by a type in the universe of the modules. -/
+theorem pureInjective_of_solver [Small.{u} R] {F : ModuleCat.{u} R}
     (solve : ∀ {E V : Type u} (s : Germs.System R F E V), s.FinitelySoluble →
       ∃ x, ∀ e, s.Holds x e) : IsPureInjective F := by
   classical
   intro A B i f hi
-  let E := (B × B) ⊕ ((R × B) ⊕ A)
+  let E := (B × B) ⊕ ((Shrink.{u} R × B) ⊕ A)
   let width : E → ℕ := Sum.elim (fun _ => 3) (Sum.elim (fun _ => 2) (fun _ => 1))
   let s : Germs.System R A E B :=
     { width := width
       coeff := fun e => match e with
         | .inl _ => ![1, 1, -1]
-        | .inr (.inl (r,_)) => ![r, -1]
+        | .inr (.inl (σ,_)) => ![(equivShrink R).symm σ, -1]
         | .inr (.inr _) => ![1]
       var := fun e => match e with
         | .inl (b,c) => ![b,c,b+c]
-        | .inr (.inl (r,b)) => ![b,r • b]
+        | .inr (.inl (σ,b)) => ![b,(equivShrink R).symm σ • b]
         | .inr (.inr a) => ![i a]
       rhs := Sum.elim (fun _ => 0) (Sum.elim (fun _ => 0) id) }
   have hB (e : E) : ∑ j, s.coeff e j • id (s.var e j) = i (s.rhs e) := by
-    rcases e with ⟨b,c⟩ | ⟨r,b⟩ | a <;> simp [s, width, Fin.sum_univ_succ]
+    rcases e with ⟨b,c⟩ | ⟨σ,b⟩ | a <;> simp [s, width, Fin.sum_univ_succ]
   have hs := hi.reflect_rows i s id hB
   let t : Germs.System R F E B := { s with rhs := f ∘ s.rhs }
   have ht : t.FinitelySoluble := by
@@ -95,14 +98,14 @@ theorem pureInjective_of_solver {F : ModuleCat.{u} R}
         simpa [Germs.System.Holds, t, s, width, Fin.sum_univ_succ, sub_eq_add_neg, add_assoc] using h
       map_smul' := by
         intro r b
-        have h := hv (Sum.inr (Sum.inl (r,b)))
+        have h := hv (Sum.inr (Sum.inl (equivShrink R r,b)))
         apply Eq.symm
         apply sub_eq_zero.mp
         simpa [Germs.System.Holds, t, s, width, Fin.sum_univ_succ, sub_eq_add_neg, add_assoc] using h }
   refine ⟨g, LinearMap.ext fun a => ?_⟩
   simpa [g, Germs.System.Holds, t, s, width] using hv (.inr (.inr a))
 
-theorem pureInjective_iff_solver {F : ModuleCat.{u} R} :
+theorem pureInjective_iff_solver [Small.{u} R] {F : ModuleCat.{u} R} :
     IsPureInjective F ↔ ∀ {E V : Type u} (s : Germs.System R F E V),
       s.FinitelySoluble → ∃ x, ∀ e, s.Holds x e :=
   ⟨fun h _ _ => Germs.algebraically_compact h, pureInjective_of_solver⟩

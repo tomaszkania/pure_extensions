@@ -11,8 +11,8 @@ namespace PureEmbeddings.Germs
 open Filter
 open scoped BigOperators
 
-universe u
-variable {R M ι E V : Type u} [Ring R] [AddCommGroup M] [Module R M]
+universe u v w
+variable {R : Type v} {M ι E V : Type u} [Ring R] [AddCommGroup M] [Module R M]
 
 /-- Passing from functions to germs is linear. -/
 def ofFunLinear (l : Filter ι) : (ι → M) →ₗ[R] Germ l M where
@@ -60,16 +60,20 @@ theorem diagonal_pure (l : Filter ι) [l.NeBot] :
 
 /-- A row-finite system of linear equations. Coordinates may occur repeatedly
 in a row. -/
-structure System (R M E V : Type u) where
+structure System (R : Type v) (M : Type w) (E V : Type u) where
   width : E → ℕ
   coeff : (i : E) → Fin (width i) → R
   var : (i : E) → Fin (width i) → V
   rhs : E → M
 
-def System.Holds (s : System R M E V) (x : V → M) (i : E) : Prop :=
+/-- The module may live in a universe different from that of the equations and
+variables; the reduced-power arguments below use a single universe. -/
+def System.Holds {R : Type v} {M : Type w} {E V : Type u} [Ring R] [AddCommGroup M] [Module R M]
+    (s : System R M E V) (x : V → M) (i : E) : Prop :=
   ∑ j, s.coeff i j • x (s.var i j) = s.rhs i
 
-def System.FinitelySoluble (s : System R M E V) : Prop :=
+def System.FinitelySoluble {R : Type v} {M : Type w} {E V : Type u} [Ring R] [AddCommGroup M]
+    [Module R M] (s : System R M E V) : Prop :=
   ∀ a : Finset E, ∃ x : V → M, ∀ i ∈ a, s.Holds x i
 
 /-- A simultaneous solution in the germs along finite sets of equations. -/

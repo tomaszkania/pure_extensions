@@ -3,15 +3,18 @@ import PureEmbeddings.AlgebraicCompactness
 import PureEmbeddings.PureInjectivity
 import PureEmbeddings.CountableCompactness
 import PureEmbeddings.MatrixCompact
+import PureEmbeddings.IntegerTransfer
 
 /-! The countable congruences in the supported group preclude the extension property. -/
+universe u
+
 namespace PureEmbeddings.Groups
 open Cardinal
 
 /-- On a family with fewer than `cf κ` equations, solutions in the factor
 groups can be assembled inside the supported product. The number of variables
 is unrestricted. -/
-theorem solve_in_supported_product {I E V : Type} (κ : Cardinal.{0}) (hκ : ℵ₀ ≤ κ)
+theorem solve_in_supported_product {I E V : Type u} (κ : Cardinal.{u}) (hκ : ℵ₀ ≤ κ)
     (C : I → Type) [∀ i, AddCommGroup (C i)] (hE : #E < κ.ord.cof)
     (solve : ∀ (i : I) (s : Germs.System ℤ (C i) E V), s.FinitelySoluble →
       ∃ x, ∀ e, s.Holds x e)
@@ -53,14 +56,14 @@ theorem solve_in_supported_product {I E V : Type} (κ : Cardinal.{0}) (hκ : ℵ
 
 /-- The positive half at the level of small systems. Over the integers all
 countable systems qualify as soon as κ has uncountable cofinality. -/
-theorem kostana_solves_below_cofinality {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {E V : Type}
+theorem kostana_solves_below_cofinality {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) {E V : Type u}
     (hE : #E < κ.ord.cof) (s : Germs.System ℤ (kostanaGroup κ hκ) E V)
     (hs : s.FinitelySoluble) : ∃ x, ∀ e, s.Holds x e :=
   solve_in_supported_product κ hκ (fun i : κ.ord.toType × FactorIndex => factor i.2) hE
     (fun i => factor_solves i.2) s hs
 
 /-- On an unrestricted product each system is solved independently at each coordinate. -/
-theorem factors_product_pureInjective {I : Type} (t : I → FactorIndex) :
+theorem factors_product_pureInjective {I : Type u} (t : I → FactorIndex) :
     IsPureInjective (ModuleCat.of ℤ ((i : I) → factor (t i))) := by
   apply pureInjective_of_solver
   intro E V s hs
@@ -80,38 +83,38 @@ theorem factors_product_pureInjective {I : Type} (t : I → FactorIndex) :
   simpa only [Finset.sum_apply, Pi.smul_apply] using hy i e
 
 /-- Kostana's supported group is pure-injective exactly at uncountable cofinality. -/
-theorem kostana_pureInjective_iff {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) :
+theorem kostana_pureInjective_iff {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) :
     IsPureInjective (ModuleCat.of ℤ (kostanaGroup κ hκ)) ↔ ℵ₀ < κ.ord.cof := by
   constructor
   · intro hpi
     apply lt_of_le_of_ne (Ordinal.aleph0_le_cof.mpr (Cardinal.isSuccLimit_ord hκ))
     intro hc
     obtain ⟨s,fin,bad⟩ := kostana_unsolvable_congruences κ hκ hc.symm
-    let n (_ : ℕ) := 1
-    let r (m : ℕ) (_ : Fin (n m)) := ((2^m : ℕ) : ℤ)
-    obtain ⟨x,hx⟩ := Germs.coefficient_cosets hpi n r s (by
+    let n (_ : ULift.{u} ℕ) := 1
+    let r (m : ULift.{u} ℕ) (_ : Fin (n m)) := ((2^m.down : ℕ) : ℤ)
+    obtain ⟨x,hx⟩ := Germs.coefficient_cosets hpi n r (fun m => s m.down) (by
       intro t
-      obtain ⟨z,hz⟩ := fin t
+      obtain ⟨z,hz⟩ := fin (t.image ULift.down)
       refine ⟨z, fun i hi => ?_⟩
-      obtain ⟨y,hy⟩ := hz i hi
+      obtain ⟨y,hy⟩ := hz i.down (Finset.mem_image_of_mem _ hi)
       refine ⟨fun _ => y, ?_⟩
       simpa only [n,r,Fin.sum_univ_one,natCast_zsmul,sub_eq_iff_eq_add,add_comm] using hy)
     apply bad
     refine ⟨x, fun i => ?_⟩
-    obtain ⟨y,hy⟩ := hx i
+    obtain ⟨y,hy⟩ := hx (ULift.up i)
     exact ⟨y 0, by simpa only [n,r,Fin.sum_univ_one,natCast_zsmul,sub_eq_iff_eq_add,add_comm] using hy⟩
   · intro hc
     apply MatrixDCC.pureInjective_iff_countable_solver.mpr
     intro E V _ _ t ht
     exact kostana_solves_below_cofinality hκ (Cardinal.mk_le_aleph0.trans_lt hc) t ht
 
-theorem kostana_extension_cofinality {κ : Cardinal.{0}} (hκ : ℵ₀ < κ)
+theorem kostana_extension_cofinality {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
     (hE : HasExtension (R := ℤ) κ (ModuleCat.of ℤ (kostanaGroup κ hκ.le))) :
     ℵ₀ < κ.ord.cof :=
-  (kostana_pureInjective_iff hκ.le).mp (hE.pureInjective hκ (Cardinal.mk_le_aleph0.trans_lt hκ))
+  (kostana_pureInjective_iff hκ.le).mp (IntegerTransfer.pureInjective_of_hasExtension hE hκ)
 
 /-- At an uncountable cardinal of countable cofinality, Kostana's group fails (Eκ). -/
-theorem kostana_not_extension {κ : Cardinal.{0}} (hκ : ℵ₀ < κ) (hc : κ.ord.cof = ℵ₀) :
+theorem kostana_not_extension {κ : Cardinal.{u}} (hκ : ℵ₀ < κ) (hc : κ.ord.cof = ℵ₀) :
     ¬ HasExtension (R := ℤ) κ (ModuleCat.of ℤ (kostanaGroup κ hκ.le)) :=
   fun hE => (kostana_extension_cofinality hκ hE).ne' hc
 

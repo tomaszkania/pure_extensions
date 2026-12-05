@@ -2,29 +2,31 @@ import PureEmbeddings.GroupExtension
 import PureEmbeddings.CriterionMathlib
 
 /-! Copies of a small pure embedding can be placed on disjoint coordinate blocks. -/
+universe u
+
 namespace PureEmbeddings.Groups
 open Cardinal Set
 
-private noncomputable def reindexZero {T I : Type} (e : T ↪ I) (C : I → Type) [∀ i, Zero (C i)]
+private noncomputable def reindexZero {T I : Type u} (e : T ↪ I) (C : I → Type) [∀ i, Zero (C i)]
     (x : (t : T) → C (e t)) (i : I) : C i := by
   classical
   exact if h : i ∈ Set.range e then (h.choose_spec ▸ x h.choose) else 0
 
-private theorem reindex_at {T I : Type} (e : T ↪ I) (C : I → Type) [∀ i, Zero (C i)]
+private theorem reindex_at {T I : Type u} (e : T ↪ I) (C : I → Type) [∀ i, Zero (C i)]
     (x : (t : T) → C (e t)) (t : T) : reindexZero e C x (e t) = x t := by
   have h : e t ∈ Set.range e := Set.mem_range_self t
   have eq : h.choose = t := e.injective h.choose_spec
   simp only [reindexZero, dif_pos h]
   exact eq_of_heq ((eqRec_heq _ _).trans (by rw [eq]))
 
-private theorem reindex_out {T I : Type} (e : T ↪ I) (C : I → Type) [∀ i, Zero (C i)]
+private theorem reindex_out {T I : Type u} (e : T ↪ I) (C : I → Type) [∀ i, Zero (C i)]
     (x : (t : T) → C (e t)) (i : I) (h : i ∉ Set.range e) : reindexZero e C x i = 0 := by
   simp [reindexZero, h]
 
 /-- Replicate a pure embedding in a product on fewer than κ coordinates.
 The resulting direct sum of κ copies is pure in the supported product. -/
-theorem pack_pure_copies {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {M : ModuleCat.{0} ℤ}
-    {T : Type} (t : T → FactorIndex) (ht : #T < κ)
+theorem pack_pure_copies {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) {M : ModuleCat.{u} ℤ}
+    {T : Type u} (t : T → FactorIndex) (ht : #T < κ)
     (f : M →ₗ[ℤ] ((j : T) → factor (t j))) (hf : IsPureMap f) :
     ∃ g : (κ.ord.toType →₀ M) →ₗ[ℤ] kostanaGroup κ hκ, IsPureMap g := by
   classical
@@ -52,7 +54,7 @@ theorem pack_pure_copies {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {M : ModuleCa
       · exact False.elim (hi (off x i im))
     refine (Cardinal.mk_le_mk_of_subset incl).trans_lt (Cardinal.mk_image_le.trans_lt ?_)
     rw [Cardinal.mk_setProd, Cardinal.mk_univ]
-    exact Cardinal.mul_lt_of_lt hκ ((Cardinal.lt_aleph0_of_finite (↑x.support : Type)).trans_le hκ) ht
+    exact Cardinal.mul_lt_of_lt hκ ((Cardinal.lt_aleph0_of_finite (↑x.support : Type u)).trans_le hκ) ht
   let g : (W →₀ M) →ₗ[ℤ] kostanaGroup κ hκ :=
     { toFun := fun x => ⟨fill x,small x⟩
       map_add' := by
@@ -98,9 +100,9 @@ theorem pack_pure_copies {κ : Cardinal.{0}} (hκ : ℵ₀ ≤ κ) {M : ModuleCa
 
 /-- Only embeddings of individual smaller groups are needed here. Replicating
 them on disjoint blocks supplies the copies required by the extension argument. -/
-theorem kostana_extension_of_cocyclic_embeddings {κ : Cardinal.{0}} (hκ : ℵ₀ < κ)
+theorem kostana_extension_of_cocyclic_embeddings {κ : Cardinal.{u}} (hκ : ℵ₀ < κ)
     (hc : ℵ₀ < κ.ord.cof)
-    (embed : ∀ M : ModuleCat.{0} ℤ, #M < κ → ∃ (T : Type) (t : T → FactorIndex),
+    (embed : ∀ M : ModuleCat.{u} ℤ, #M < κ → ∃ (T : Type u) (t : T → FactorIndex),
       #T < κ ∧ ∃ f : M →ₗ[ℤ] ((j : T) → factor (t j)), IsPureMap f) :
     HasExtension (R := ℤ) κ (ModuleCat.of ℤ (kostanaGroup κ hκ.le)) := by
   intro A B i f hB hi hf
@@ -114,8 +116,7 @@ theorem kostana_extension_of_cocyclic_embeddings {κ : Cardinal.{0}} (hκ : ℵ�
   obtain ⟨into,hin⟩ := pack_pure_copies hκ.le t ht j hj
   let μ := max ℵ₀ (#B)
   have hμ : μ < #(κ.ord.toType) := by simpa [μ] using max_lt hκ hB
-  exact EquationCriterion.uniformEquationExtension μ (le_max_left _ _)
-    (Cardinal.mk_le_aleph0.trans (le_max_left _ _)) (le_max_right _ _) hμ
+  exact IntegerTransfer.uniformEquationExtension μ (le_max_left _ _) (le_max_right _ _) hμ
     i q f g into (LinearMap.exact_map_mkQ_range i) onto hg hf hin
 
 end PureEmbeddings.Groups

@@ -5,6 +5,8 @@ import Mathlib.Data.ZMod.QuotientRing
 
 /-! Every abelian group has a small family of maps to cyclic prime-power
 groups and Prüfer groups whose diagonal is a pure embedding. -/
+universe u
+
 namespace PureEmbeddings.Groups
 
 open Cardinal
@@ -13,7 +15,7 @@ noncomputable section
 
 /-- A nonzero element survives in some Prüfer group. Map its cyclic
 subgroup onto a group of prime order and extend by divisibility. -/
-private theorem separate_primary (A : Type) [AddCommGroup A] {x : A} (hx : x ≠ 0) :
+private theorem separate_primary (A : Type u) [AddCommGroup A] {x : A} (hx : x ≠ 0) :
     ∃ (t : FactorIndex) (f : A →ₗ[ℤ] factor t), f x ≠ 0 := by
   have hn : addOrderOf x ≠ 1 := fun h => hx (AddMonoid.addOrderOf_eq_one_iff.mp h)
   obtain ⟨p, hp, hd⟩ := Nat.ne_one_iff_exists_prime_dvd.mp hn
@@ -34,11 +36,10 @@ private theorem separate_primary (A : Type) [AddCommGroup A] {x : A} (hx : x ≠
     (by simpa only [LinearMap.toSpanSingleton_apply] using kills)
   let g := f.comp (CharacterModule.intSpanEquivQuotAddOrderOf x).toLinearMap
   letI : DivisibleBy D ℤ := primaryDivisible p
-  letI : Module.Injective ℤ D := (Module.Baer.of_divisible D).injective
-  obtain ⟨l, hl⟩ := (inferInstanceAs (Module.Injective ℤ D)).out (ℤ ∙ x).subtype
+  obtain ⟨l, hl⟩ := (Module.Baer.of_divisible D).extension_property (ℤ ∙ x).subtype
     Subtype.val_injective g
   refine ⟨(⟨p,hp⟩, none), l, ?_⟩
-  have h := hl (⟨x, Submodule.mem_span_singleton_self x⟩ : ℤ ∙ x)
+  have h := LinearMap.congr_fun hl (⟨x, Submodule.mem_span_singleton_self x⟩ : ℤ ∙ x)
   change l x = f ((CharacterModule.intSpanEquivQuotAddOrderOf x) _) at h
   rw [CharacterModule.intSpanEquivQuotAddOrderOf_apply_self] at h
   have h' : l x = b := h.trans (show (1 : ℤ) • b = b from one_smul ℤ b)
@@ -46,7 +47,7 @@ private theorem separate_primary (A : Type) [AddCommGroup A] {x : A} (hx : x ≠
 
 /-- A character killed by n takes its values in the cyclic group generated
 by 1/n modulo the integers. -/
-private theorem bounded_character (A : Type) [AddCommGroup A] (n : ℕ) (hn : 0 < n)
+private theorem bounded_character (A : Type u) [AddCommGroup A] (n : ℕ) (hn : 0 < n)
     (kills : ∀ a : A, n • a = 0) {x : A} (hx : x ≠ 0) :
     ∃ f : A →ₗ[ℤ] ZMod n, f x ≠ 0 := by
   obtain ⟨χ,hχ⟩ := CharacterModule.exists_character_apply_ne_zero_of_ne_zero hx
@@ -98,7 +99,7 @@ private theorem prime_factor (n : ℕ) (hn : n ≠ 0) {x : ZMod n} (hx : x ≠ 0
 
 /-- If a is not divisible by n there is a homomorphism to a co-cyclic
 group killed by n on which a survives. The case n=0 separates points. -/
-private theorem obstruction (A : Type) [AddCommGroup A] (n : ℕ) (a : A)
+private theorem obstruction (A : Type u) [AddCommGroup A] (n : ℕ) (a : A)
     (ha : ¬ ∃ b : A, n • b = a) :
     ∃ (t : FactorIndex) (f : A →ₗ[ℤ] factor t), f a ≠ 0 ∧ ∀ b : factor t, n • b = 0 := by
   by_cases hn : n = 0
@@ -123,8 +124,8 @@ private theorem obstruction (A : Type) [AddCommGroup A] (n : ℕ) (a : A)
 
 /-- Every group admits a pure embedding into a product of at most
 max(ℵ₀, |A|) co-cyclic groups. -/
-theorem exists_cocyclic_embedding (A : ModuleCat.{0} ℤ) :
-    ∃ (I : Type) (t : I → FactorIndex), #I ≤ max ℵ₀ (#A) ∧
+theorem exists_cocyclic_embedding (A : ModuleCat.{u} ℤ) :
+    ∃ (I : Type u) (t : I → FactorIndex), #I ≤ max ℵ₀ (#A) ∧
       ∃ f : A →ₗ[ℤ] ((i : I) → factor (t i)), IsPureMap f := by
   classical
   let I := {p : ℕ × A // ¬ ∃ y : A, p.1 • y = p.2}
@@ -155,7 +156,7 @@ theorem exists_cocyclic_embedding (A : ModuleCat.{0} ℤ) :
   refine ⟨I, t, ?_, f, ?_⟩
   · calc
       #I ≤ #(ℕ × A) := Cardinal.mk_le_of_injective Subtype.val_injective
-      _ = ℵ₀ * #A := by rw [Cardinal.mk_prod, Cardinal.mk_nat, Cardinal.lift_id, Cardinal.lift_id]
+      _ = ℵ₀ * #A := by simp [Cardinal.mk_prod]
       _ ≤ (max ℵ₀ (#A)) * (max ℵ₀ (#A)) := mul_le_mul' (le_max_left ..) (le_max_right ..)
       _ = _ := Cardinal.mul_eq_self (le_max_left ..)
   · apply DedekindPurity.pure_of_local_pivots (fun P hP => ?_) f inj intReflect
